@@ -20,15 +20,17 @@ body {
 main, footer { max-width: 520px; margin: 0 auto; padding: 0 24px; }
 main { padding-top: min(18vh, 140px); padding-bottom: 64px; }
 
-/* The site's mark: 40 px, above the name. */
+/* The site's mark, in place of the name: 40 px. */
 .mark { width: 40px; height: 40px; margin-bottom: 28px; }
-.mark:empty { display: none; }
-.mark img, .mark svg { display: block; width: 100%; height: 100%; }
+.mark img { display: block; width: 100%; height: 100%; }
+/* The mark is dark ink; in dark mode it is turned light. */
+@media (prefers-color-scheme: dark) { .mark img { filter: invert(1); } }
 
 h1, h2 { font-size: 16px; font-weight: 500; }
 h1 { margin: 0; }
 h2 { margin: 40px 0 4px; }
 p { margin: 0 0 4px; }
+p.app { margin-bottom: 19px; } /* 15 px more between apps */
 
 a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--muted); }
 a:hover { text-decoration-color: currentColor; }
