@@ -44,17 +44,18 @@ footer a:hover { color: var(--fg); }
    room beside the column and a pointer that hovers. */
 p.app { position: relative; }
 p.app .icon { display: none; }
-@media (hover: hover) and (min-width: 600px) {
+@media (hover: hover) and (min-width: 680px) {
   p.app .icon {
     display: block;
     position: absolute;
-    left: -38px;
-    top: 1px;
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
+    /* The height of the two-line item: 2 x 1.6 line-height. */
+    left: calc(-3.2em - 14px);
+    top: 0;
+    width: 3.2em;
+    height: 3.2em;
+    border-radius: 0.72em;
     opacity: 0;
-    transform: translateX(14px);
+    transform: translateX(18px);
     transition: opacity 180ms ease, transform 220ms cubic-bezier(.2,.7,.2,1);
     pointer-events: none;
   }
