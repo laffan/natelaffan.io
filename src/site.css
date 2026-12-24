@@ -48,10 +48,11 @@ footer a:hover { color: var(--fg); }
 
 /* App icon: on hover of the app's name, it slides out to the left of the
    item and fades in, then slides back and fades out. Only where there is
-   room beside the column and a pointer that hovers. */
+   room beside the column. On a touch screen, like an iPad, there is no
+   hover, so it slides out while a finger is on the name instead. */
 p.app { position: relative; }
 p.app .icon { display: none; }
-@media (hover: hover) and (min-width: 680px) {
+@media (min-width: 680px) {
   p.app .icon {
     display: block;
     position: absolute;
@@ -66,8 +67,15 @@ p.app .icon { display: none; }
     transition: opacity 180ms ease, transform 220ms cubic-bezier(.2,.7,.2,1);
     pointer-events: none;
   }
-  p.app a:hover .icon,
-  p.app a:focus-visible .icon { opacity: 1; transform: none; }
+  p.app a:focus-visible .icon,
+  p.app a:active .icon { opacity: 1; transform: none; }
+  /* A touch, unlike a pointer, shows it at once. */
+  p.app a:active .icon { transition-duration: 90ms; }
+  p.app a { -webkit-touch-callout: none; }
+}
+/* A mouse or trackpad, including one paired with an iPad. */
+@media (min-width: 680px) and (any-hover: hover) {
+  p.app a:hover .icon { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   p.app .icon { transform: none; transition: opacity 120ms linear; }
