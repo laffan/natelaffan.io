@@ -1,0 +1,18 @@
+---
+layout: base.njk
+section: notes
+pageTitle: Nate Laffan – notes
+permalink: /notes/
+eleventyExcludeFromCollections: true
+tags: []
+---
+{% set notes = collections.notes | reverse %}
+{% if notes.length %}
+<ul class="notes">
+{% for note in notes %}
+  <li><time datetime="{{ note.date | isoDay }}">{{ note.date | day }}</time><a href="{{ note.url }}">{{ note.data.title }}</a></li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="empty">Nothing here yet.</p>
+{% endif %}

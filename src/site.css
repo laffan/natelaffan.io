@@ -17,11 +17,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-main, footer { max-width: 520px; margin: 0 auto; padding: 0 24px; }
-main { padding-top: min(18vh, 140px); padding-bottom: 64px; }
+header, main, footer { max-width: 520px; margin: 0 auto; padding: 0 24px; }
+header { padding-top: min(18vh, 140px); }
+main { padding-bottom: 64px; }
 
 /* The site's mark, in place of the name: 40 px. */
-.mark { width: 40px; height: 40px; margin-bottom: 28px; }
+.mark { display: block; width: 40px; height: 40px; margin-bottom: 28px; }
 .mark img { display: block; width: 100%; height: 100%; }
 /* The mark is dark ink; in dark mode it is turned light. */
 @media (prefers-color-scheme: dark) { .mark img { filter: invert(1); } }
@@ -29,7 +30,13 @@ main { padding-top: min(18vh, 140px); padding-bottom: 64px; }
 h1 { font-size: 16px; font-weight: 500; }
 h1 { margin: 0; }
 p { margin: 0 0 4px; }
-p.intro { margin-bottom: 40px; }
+p.intro { margin-bottom: 10px; }
+
+/* The two tabs under the tagline: plain text links. */
+.tabs { display: flex; gap: 16px; margin-bottom: 40px; }
+.tabs a { color: var(--muted); text-decoration: none; }
+.tabs a:hover { color: var(--fg); }
+.tabs a[aria-current="page"] { color: var(--fg); text-decoration: underline; text-decoration-color: var(--muted); }
 p.app { margin-bottom: 19px; } /* 15 px more between apps */
 
 a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--muted); }
@@ -65,3 +72,20 @@ p.app .icon { display: none; }
 @media (prefers-reduced-motion: reduce) {
   p.app .icon { transform: none; transition: opacity 120ms linear; }
 }
+
+/* Notes: a list of dates and titles. */
+ul.notes { list-style: none; margin: 0; padding: 0; }
+ul.notes li { display: flex; gap: 16px; margin-bottom: 8px; }
+ul.notes time { flex: none; width: 7.5em; color: var(--muted); font-variant-numeric: tabular-nums; }
+p.empty { color: var(--muted); }
+
+/* A single note. */
+.note h1 { margin-bottom: 2px; }
+.note .date { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+.note p, .note ul, .note ol, .note blockquote, .note pre { margin: 0 0 1em; }
+.note h2, .note h3 { font-size: 16px; font-weight: 600; margin: 1.8em 0 0.5em; }
+.note img { max-width: 100%; height: auto; }
+.note blockquote { padding-left: 16px; border-left: 2px solid var(--muted); color: var(--muted); }
+.note code { font-size: 0.9em; }
+.note pre { overflow-x: auto; font-size: 14px; }
+@media (max-width: 420px) { ul.notes li { flex-direction: column; gap: 0; margin-bottom: 14px; } }

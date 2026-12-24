@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ description or 'Small apps for small problems, and notes, by Nate Laffan.' }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a class="mark" href="/"><img src="/mark.png" alt="Nate Laffan" width="157" height="156"></a>
+  <p class="intro">Small apps for small problems.</p>
+  <nav class="tabs">
+    <a href="/"{% if section == "apps" %} aria-current="page"{% endif %}>apps</a>
+    <a href="/notes/"{% if section == "notes" %} aria-current="page"{% endif %}>notes</a>
+  </nav>
+</header>
+<main>
+{{ content | safe }}
+</main>
+<footer>
+  <a href="https://github.com/laffan">GitHub</a>
+</footer>
+</body>
+</html>
