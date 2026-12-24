@@ -1,7 +1,7 @@
 export default function (eleventyConfig) {
   // Files copied to the site as they are.
   for (const path of ["src/site.css", "src/mark.png", "src/icons", "src/favicon.ico",
-    "src/favicon.png", "src/apple-touch-icon.png", "src/CNAME"]) {
+    "src/favicon.png", "src/apple-touch-icon.png", "CNAME"]) {
     eleventyConfig.addPassthroughCopy(path);
   }
 
