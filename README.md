@@ -35,6 +35,21 @@ The Carnet page is `src/carnet/index.njk`, at `natelaffan.io/carnet/`. It uses t
 - **Feature clips:** the list of features beside the video is in `src/carnet/index.njk`; each button names its clip with `data-clip`. Save the clips as `src/carnet/videos/<clip>.mp4` and their first frames as `src/carnet/posters/<clip>.jpg` (for example `videos/wet-ink.mp4` and `posters/wet-ink.jpg`). A feature without its clip shows "Clip to come".
 - **Notebook pages:** put the pages in `src/carnet/notebook/`, named so they sort in reading order: `01.jpg`, `02.jpg`, `03.jpg` and so on (JPEG, PNG or WebP, all one size). `01` is the first right-hand page, then `02` and `03` face each other. The notebook takes its shape, and which of Carnet's covers it wears, from the first page. Until there are pages, it shows blank dot paper.
 
+## Propose content changes (Static Tweaker)
+
+On a preview (any `*.vercel.app` address) or at http://localhost:8080, every page has [Static Tweaker](https://github.com/laffan/static-tweaker)'s box in the corner. It does nothing on natelaffan.io itself.
+
+1. Press **Edit** (or Alt+E), click any text and change it. Cmd/Ctrl+B, I and U format it, and list items can be dragged into a new order.
+2. Changes are kept in the browser and logged in the box, for every page. Press **Copy** to copy the log.
+3. Paste the log into a file, or straight into a chat with Claude, and apply it to the sources:
+
+```
+python3 tools/apply-tweaks.py edits.txt --dry-run
+python3 tools/apply-tweaks.py edits.txt
+```
+
+`tools/apply-tweaks.py` finds each page's 11ty source (and the layouts in `src/_includes`, where the header lives) and writes the edits there with Static Tweaker's own `apply.py`. Review `git diff`, then commit to the branch. The script is `src/assets/dev/static-tweaker.js`; the script tag is in `src/_includes/base.njk`, `src/carnet/index.njk` and the Carnet privacy page.
+
 ## Preview a branch
 
 The repository is also connected to Vercel (project `natelaffan-io`). Every branch you push, other than `main`, gets its own preview at:
