@@ -108,7 +108,7 @@
 .nb-board > .nb-page { top: var(--lip); }
 .nb-front-board > .nb-left { left: var(--lip); }
 .nb-back-board > .nb-right { left: 0; }
-.nb-face > .nb-page, .nb-face.nb-page { inset: 0; width: auto; height: auto; }
+.nb-page-leaf > .nb-face > .nb-page { inset: 0; width: auto; height: auto; }
 .nb-left { border-radius: var(--r) 0 0 var(--r); }
 .nb-right { border-radius: 0 var(--r) var(--r) 0; }
 .nb-page img { position: absolute; top: 0; width: 200%; height: 100%; max-width: none; object-fit: fill; pointer-events: none; }
