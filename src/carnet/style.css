@@ -1,0 +1,6 @@
+/* Carnet: settings for the shared app-page template (../assets/app-page/).
+   The icon is bright paint on black, so the accent is its magenta. */
+:root {
+  --accent: #a3265f;
+  --accent-soft: rgba(163, 38, 95, 0.26);
+}

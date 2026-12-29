@@ -1,24 +1,87 @@
 ---
-layout: base.njk
-section: apps
-pageTitle: Carnet – Nate Laffan
-description: Carnet is an iPad sketchbook with ink that stays wet, pencil in every grade, thick oils, a marker and a sponge, drawn with Apple Pencil.
+permalink: /carnet/
+eleventyExcludeFromCollections: true
 ---
-<article class="note app-page">
-  <img class="app-icon" src="/icons/carnet.png" alt="The Carnet icon: thick paint in yellow, magenta, blue and violet splattered across a black notebook" width="96" height="96">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carnet</title>
+  <meta name="description" content="Carnet is an iPad painting app with ink that stays wet, pencil in every grade, thick oils, a marker and a sponge, drawn with Apple Pencil.">
+  <link rel="icon" href="/carnet/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/app-page/app-page.css">
+  <link rel="stylesheet" href="/carnet/style.css">
+  <link rel="stylesheet" href="/carnet/notebook.css">
+  <script src="/carnet/notebook.js" defer></script>
+</head>
+<body>
+<a class="back" href="/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>Back to Apps</a>
+<header class="hero">
+  <img class="app-icon" src="/carnet/icon.png" alt="The Carnet icon: thick paint in yellow, magenta, blue and violet splattered across a black notebook" width="256" height="256">
   <h1>Carnet</h1>
-  <p class="date">iPad · iPadOS 17 or later · Apple Pencil</p>
+  <p class="tagline">A bare-bones sketchbook for iPad with physics-driven brushes that feel like real ink.</p>
+  <p class="meta"><span>iPadOS 17 or later</span><span>Apple Pencil</span></p>
+</header>
 
-  <p>A bare-bones sketchbook for iPad with physics-driven brushes that feel like real ink.</p>
-  <p>Carnet is a painting app written in Swift and Metal. Ink stays wet for a few seconds and runs into what it touches, pencil smudges, and oil and acrylic sit thick on the page until you dry them. Drawing is with Apple Pencil only.</p>
+<section class="band alt" aria-labelledby="intro-title">
+  <div class="column">
+    <p class="eyebrow">For drawing</p>
+    <h2 id="intro-title">Paint that behaves like paint.</h2>
+    <p>Carnet is a painting app for the iPad, written in Swift and Metal. <strong>Ink stays wet</strong> for a few seconds and runs into what it touches, pencil smudges, and oil and acrylic sit thick on the page until you dry them. Drawing is with Apple Pencil only.</p>
+{%- if carnetNotebook.video %}
+    <video class="shot how-to" src="/carnet/how-to.mp4"{% if carnetNotebook.poster %} poster="/carnet/how-to.jpg"{% endif %} controls playsinline preload="metadata"></video>
+{%- else %}
+    <!-- The how-to video goes here: save it as src/carnet/how-to.mp4 (and, if you like, a first frame as how-to.jpg). Until then this box stands in for it. -->
+    <div class="shot how-to placeholder" aria-hidden="true">How-to video</div>
+{%- endif %}
+  </div>
+</section>
 
-  <h2>A few things it does</h2>
-  <ul>
-    <li><strong>Tools:</strong> an ink brush, a pencil in grades from 8B to 6H or in any colour, oil or heavy-body acrylic, a felt marker, and a sponge that soaks up, smears and smudges.</li>
-    <li><strong>Paper:</strong> smooth white, graph, dot or cold-press watercolour, each light or dark, and you can switch it under a drawing.</li>
-    <li><strong>Cut and paste:</strong> cut marks out with a knife or paste in an image, then move, turn and place it, or keep it as a guide to draw under.</li>
-    <li><strong>Stamps:</strong> draw your own stamps and print them with as much ink as you like.</li>
-    <li><strong>Notebooks and scraps:</strong> drawings save as you go, with no Save button, and a notebook can be printed as signatures to fold and sew.</li>
-    <li><strong>Photoshop files:</strong> open a PSD with its layers, and export one back.</li>
-  </ul>
-</article>
+<section class="band notebook-band" aria-labelledby="notebook-title">
+  <div class="column wide">
+    <p class="eyebrow">Made in Carnet</p>
+    <h2 id="notebook-title">From the notebook.</h2>
+    <p class="notebook-hint">Tap the cover to open it, then tap a page or swipe to turn.</p>
+    <div class="nb" data-aspect="{{ carnetNotebook.aspect }}" data-pages='{{ carnetNotebook.pages | dump | safe }}' tabindex="0" role="region" aria-roledescription="notebook" aria-label="A notebook drawn in Carnet">
+      <noscript><p>The notebook needs JavaScript to open.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="features-title">
+  <div class="column">
+    <h2 id="features-title">A few things it does.</h2>
+    <ul>
+      <li><strong>Tools:</strong> an ink brush, a pencil in grades from 8B to 6H or in any colour, oil or heavy-body acrylic, a felt marker, and a sponge that soaks up, smears and smudges.</li>
+      <li><strong>Paper:</strong> smooth white, graph, dot or cold-press watercolour, each light or dark, and you can switch it under a drawing.</li>
+      <li><strong>Mixing tray:</strong> pull it down from the top bar to mix colours, then keep the ones you like.</li>
+      <li><strong>Cut and paste:</strong> cut marks out with a knife or paste in an image, then move, turn and place it, or keep it as a guide to draw under.</li>
+      <li><strong>Replay:</strong> every stroke is recorded, so a drawing can be redrawn at a new size or cropped.</li>
+      <li><strong>Notebooks and scraps:</strong> drawings save as you go, with no Save button.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="download-title">
+  <div class="column">
+    <h2 id="download-title">Build it.</h2>
+    <p>There are no prebuilt releases yet. Carnet is built and installed from Xcode 15 or later onto an iPad running iPadOS 17 or later; it doesn't run in the Simulator. The steps are in the <a href="https://github.com/laffan/carnet#readme">read-me</a>.</p>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="source-title">
+  <div class="column">
+    <h2 id="source-title">Source code.</h2>
+    <p>Carnet is open source: <a href="https://github.com/laffan/carnet">github.com/laffan/carnet</a>.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <a href="/">Apps</a><a href="https://github.com/laffan/carnet">Source</a><a href="https://github.com/laffan/carnet/issues">Contact</a><a href="/carnet/privacy/">Privacy</a>
+</footer>
+</body>
+</html>

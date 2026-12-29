@@ -1,0 +1,169 @@
+/* The how-to video, and the box that stands in for it until it's added. */
+.how-to { width: 100%; height: auto; aspect-ratio: 16 / 10; background: #111; }
+.how-to.placeholder {
+  display: flex; align-items: center; justify-content: center;
+  background: repeating-linear-gradient(135deg, #ececf0 0 14px, #e4e4ea 14px 28px);
+  color: var(--muted); font-weight: 500; letter-spacing: .02em;
+}
+
+/* The notebook ---------------------------------------------------------- */
+.notebook-band { overflow: hidden; }
+.notebook-band .eyebrow, .notebook-band h2, .notebook-hint { text-align: center; }
+.notebook-hint { color: var(--muted); margin: 0 0 8px; }
+
+.nb {
+  --paper: #f3ecdc;
+  --endpaper: #ece3cd;
+  margin-top: 40px;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.nb:focus-visible .nb-stage { outline: 2px solid var(--accent); outline-offset: 12px; border-radius: 8px; }
+
+.nb-stage {
+  position: relative;
+  width: calc(2 * var(--bw));
+  height: var(--bh);
+  margin: var(--above) auto var(--below);
+  perspective: calc(6 * var(--bw));
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.nb-book {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  /* Closed, the cover sits in the middle; open, the spine does. */
+  transform: translateX(calc(-0.5 * var(--bw)));
+  transition: transform 700ms cubic-bezier(.3, .7, .2, 1);
+}
+.nb-book.is-open { transform: none; }
+.nb-book.at-end { transform: translateX(calc(0.5 * var(--bw))); }
+
+/* Leather boards with cream endpapers glued inside them. The leather is
+   the middle of Carnet's own cover picture, enlarged. */
+.nb-board {
+  background-size: 420% auto;
+  background-position: 45% 50%;
+  background-color: #1e1d1c;
+}
+.nb-back-board {
+  position: absolute;
+  left: 50%; top: 0;
+  width: var(--bw); height: var(--bh);
+  border-radius: 0 calc(var(--m) * 1.4) calc(var(--m) * 1.4) 0;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .28), 0 3px 8px rgba(0, 0, 0, .2);
+  opacity: 0;
+  transition: opacity 0ms 350ms;
+}
+.nb-book.is-open .nb-back-board { opacity: 1; transition-delay: 0ms; }
+.nb-endpaper {
+  position: absolute;
+  inset: calc(var(--m) * .45) calc(var(--m) * .45) calc(var(--m) * .45) 0;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .16), transparent 7%),
+    var(--endpaper);
+}
+.nb-back .nb-endpaper { inset: calc(var(--m) * .45) 0 calc(var(--m) * .45) calc(var(--m) * .45); }
+.nb-back .nb-endpaper { background: linear-gradient(270deg, rgba(0, 0, 0, .16), transparent 7%), var(--endpaper); }
+
+/* The edges of the pages still to turn, and of those turned. */
+.nb-edge {
+  position: absolute;
+  top: var(--m);
+  height: var(--ph);
+  width: calc(var(--n, 0) * 0.5px + 1px);
+  background: repeating-linear-gradient(90deg, #e9dfc8 0 1px, #c9bea6 1px 1.5px);
+  z-index: 0;
+}
+.nb-edge-right { left: calc(50% + var(--pw)); border-radius: 0 2px 2px 0; }
+.nb-edge-left { right: calc(50% + var(--pw)); border-radius: 2px 0 0 2px; }
+
+/* A leaf turns about the spine. */
+.nb-leaf {
+  position: absolute;
+  left: 50%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 900ms cubic-bezier(.35, .1, .25, 1);
+}
+.nb-leaf.is-turned { transform: rotateY(-180deg); }
+.nb-page-leaf { top: var(--m); width: var(--pw); height: var(--ph); }
+.nb-cover-leaf { top: 0; width: var(--bw); height: var(--bh); }
+
+.nb-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+.nb-back { transform: rotateY(180deg); }
+.nb-cover-leaf .nb-front { overflow: visible; }
+.nb-cover-leaf .nb-back { border-radius: calc(var(--m) * 1.4) 0 0 calc(var(--m) * 1.4); }
+
+/* Carnet's cover picture, nine-sliced to the board (notebook.js sets its
+   size and slices). Its band and ribbon reach past the board. */
+.nb-cover {
+  position: absolute;
+  box-sizing: border-box;
+  border-style: solid;
+  border-color: transparent;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, .3)) drop-shadow(0 2px 4px rgba(0, 0, 0, .25));
+}
+.nb-book.is-open .nb-cover { filter: none; }
+
+/* Pages: the picture, a shadow in the gutter, and paper colour behind. */
+.nb-page { background: var(--paper); }
+.nb-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.nb-page::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .22), rgba(0, 0, 0, .06) 4%, transparent 11%),
+    linear-gradient(270deg, rgba(0, 0, 0, .05), transparent 3%);
+}
+.nb-back.nb-page::after {
+  background:
+    linear-gradient(270deg, rgba(0, 0, 0, .22), rgba(0, 0, 0, .06) 4%, transparent 11%),
+    linear-gradient(90deg, rgba(0, 0, 0, .05), transparent 3%);
+}
+/* Until there are pictures: dot paper with a page number. */
+.nb-blank {
+  background:
+    radial-gradient(circle, rgba(60, 50, 40, .22) 0.9px, transparent 1.3px) 0 0 / calc(var(--ph) / 28) calc(var(--ph) / 28),
+    var(--paper);
+}
+.nb-number {
+  position: absolute; bottom: 3%; right: 6%;
+  font-size: clamp(9px, calc(var(--ph) / 40), 14px);
+  color: rgba(60, 50, 40, .45);
+}
+.nb-back .nb-number { right: auto; left: 6%; }
+
+/* The light across a leaf as it turns: it darkens toward the middle of
+   the turn, as paper does when it stands up from the page. */
+.nb-shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.turning-forward .nb-front .nb-shade { animation: nb-fade-in 900ms ease-in forwards; }
+.turning-forward .nb-back .nb-shade { animation: nb-fade-out 900ms ease-out forwards; }
+.turning-back .nb-back .nb-shade { animation: nb-fade-in 900ms ease-in forwards; }
+.turning-back .nb-front .nb-shade { animation: nb-fade-out 900ms ease-out forwards; }
+@keyframes nb-fade-in { 0% { opacity: 0; } 50% { opacity: .28; } 100% { opacity: .28; } }
+@keyframes nb-fade-out { 0% { opacity: .28; } 50% { opacity: .28; } 100% { opacity: 0; } }
+
+.nb-controls {
+  display: flex; align-items: center; justify-content: center; gap: 18px;
+  margin-top: 28px;
+  color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums;
+}
+.nb-controls button {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--rule); background: #fff; color: var(--ink);
+  font: inherit; font-size: 22px; line-height: 1; cursor: pointer;
+}
+.nb-controls button:disabled { opacity: .35; cursor: default; }
+.nb-label { min-width: 10em; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-leaf, .nb-book { transition-duration: 150ms; }
+  .nb-shade { animation: none !important; }
+}
