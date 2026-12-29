@@ -32,7 +32,7 @@ Then open http://localhost:8080.
 
 The Carnet page is `src/carnet/index.njk`, at `natelaffan.io/carnet/`. It uses the app-page styles from the apps site (`src/assets/app-page/`).
 
-- **How-to video:** save it as `src/carnet/how-to.mp4`, and a first frame as `src/carnet/how-to.jpg` if you like. Until it's there, a grey box stands in for it.
+- **Feature clips:** the list of features beside the video is in `src/carnet/index.njk`; each button names its clip with `data-clip`. Save the clips as `src/carnet/videos/<clip>.mp4` and their first frames as `src/carnet/posters/<clip>.jpg` (for example `videos/wet-ink.mp4` and `posters/wet-ink.jpg`). A feature without its clip shows "Clip to come".
 - **Notebook pages:** put the pages in `src/carnet/notebook/`, named so they sort in reading order: `01.jpg`, `02.jpg`, `03.jpg` and so on (JPEG, PNG or WebP, all one size). `01` is the first right-hand page, then `02` and `03` face each other. The notebook takes its shape, and which of Carnet's covers it wears, from the first page. Until there are pages, it shows blank dot paper.
 
 ## Preview a branch

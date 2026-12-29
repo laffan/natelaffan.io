@@ -3,7 +3,7 @@ export default function (eleventyConfig) {
   for (const path of ["src/site.css", "src/mark.png", "src/icons", "src/favicon.ico",
     "src/favicon.png", "src/apple-touch-icon.png", "CNAME",
     "src/assets", "src/carnet/notebook/*.{jpg,jpeg,png,webp}",
-    "src/carnet/*.{css,js,png,jpg,mp4}"]) {
+    "src/carnet/*.{css,js,png,jpg}", "src/carnet/videos", "src/carnet/posters"]) {
     eleventyConfig.addPassthroughCopy(path);
   }
 

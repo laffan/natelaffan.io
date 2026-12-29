@@ -1,9 +1,16 @@
-/* The how-to video, and the box that stands in for it until it's added. */
-.how-to { width: 100%; height: auto; aspect-ratio: 16 / 10; background: #111; }
-.how-to.placeholder {
+/* The lettering in place of the name. It is black ink on a clear
+   ground; a dark page turns it white with --wordmark-filter: invert(1). */
+.hero h1 { line-height: 0; }
+.wordmark { display: block; width: min(340px, 70vw); height: auto; margin: 0 auto; filter: var(--wordmark-filter, none); }
+
+/* A feature whose clip isn't there yet. */
+.feature-player .frame { position: relative; }
+.feature-player .frame.missing::after {
+  content: "Clip to come";
+  position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center;
   background: repeating-linear-gradient(135deg, #ececf0 0 14px, #e4e4ea 14px 28px);
-  color: var(--muted); font-weight: 500; letter-spacing: .02em;
+  color: var(--muted); font-weight: 500;
 }
 
 /* The notebook ---------------------------------------------------------- */
