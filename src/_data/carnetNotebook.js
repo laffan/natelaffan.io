@@ -1,6 +1,6 @@
-// The pages of the notebook on the Carnet page: every picture in
-// src/carnet/notebook/, in file-name order, with the size of the first,
-// which sets the notebook's shape.
+// The spreads of the notebook on the Carnet page: every picture in
+// src/carnet/notebook/, in file-name order, one picture to a spread (as
+// Carnet exports a notebook's page). The first sets the notebook's shape.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -36,7 +36,7 @@ export default function () {
   const first = files.length ? size(path.join(DIR, files[0])) : null;
   return {
     pages: files.map((f) => `/carnet/notebook/${f}`),
-    // Width over height of one page; an A5-like page until there are pages.
-    aspect: first ? first.width / first.height : 0.7,
+    // Width over height of one page, half a spread; A5-like until there are any.
+    aspect: first ? first.width / 2 / first.height : 0.7,
   };
 }
