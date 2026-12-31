@@ -26,7 +26,7 @@ eleventyExcludeFromCollections: true
 <header class="hero">
   <img class="app-icon" src="/carnet/icon.png" alt="The Carnet icon: thick paint in yellow, magenta, blue and violet splattered across a black notebook" width="256" height="256">
   <h1><img class="wordmark" src="/carnet/wordmark.png" alt="Carnet" width="1200" height="378"></h1>
-  <p class="tagline">An iPad sketchbook with physics-driven brushes that feel like real ink.</p>
+  <p class="tagline">An iPad sketchbook for printing.</p>
   <p class="meta"><span>iPadOS 17 or later</span><span>Apple Pencil</span></p>
 </header>
 
@@ -79,8 +79,8 @@ eleventyExcludeFromCollections: true
 <section class="band notebook-band" aria-labelledby="notebook-title">
   <div class="column wide">
     <p class="eyebrow">Made in Carnet</p>
-    <h2 id="notebook-title">From the notebook.</h2>
-    <p class="notebook-hint">Tap the cover to open it, then tap a page or swipe to turn.</p>
+    <h2 id="notebook-title">It's really fun.</h2>
+    <p class="notebook-hint">Here's the sketchbook I'm currently working on with my copy of Carnet. Tap the cover to open it, then tap a page or swipe to turn.</p>
     <div class="nb" data-aspect="{{ carnetNotebook.aspect }}" data-pages='{{ carnetNotebook.pages | dump | safe }}' tabindex="0" role="region" aria-roledescription="notebook" aria-label="A notebook drawn in Carnet">
       <noscript><p>The notebook needs JavaScript to open.</p></noscript>
     </div>
@@ -89,22 +89,22 @@ eleventyExcludeFromCollections: true
 
 <section class="band alt" aria-labelledby="features-title">
   <div class="column">
-    <h2 id="features-title">Designed to feel like a desk</h2>
+    <h2 id="features-title">And that's not all ...</h2>
     <ul>
-      <li><strong>Tools:</strong> an ink brush, a pencil in grades from 8B to 6H or in any color, oil or heavy-body acrylic, a felt marker, and a sponge that soaks up, smears and smudges.</li>
+      <li><strong>Palettes:</strong> A collection of publicly available palettes from various favorite color collection websites. </li>
       <li><strong>Paper:</strong> smooth white, graph, dot or cold-press watercolor, each light or dark, and you can switch it under a drawing.</li>
-      <li><strong>Mixing tray:</strong> pull it down from the top bar to mix colors, then keep the ones you like.</li>
-      <li><strong>Cut and paste:</strong> cut marks out with a knife or paste in an image, then move, turn and place it, or keep it as a guide to draw under.</li>
-      <li><strong>Replay:</strong> every stroke is recorded, so a drawing can be redrawn at a new size or cropped.</li>
-      <li><strong>Notebooks and scraps:</strong> drawings save as you go, with no Save button.</li>
+      <li><strong>Night Mode:</strong> Darken the screen to just a little window, for those of you share my love of iPad painting in bed (but don't want to wake up your partner with what is essentially a flashlight.) </li>
+      <li><strong>Repeat/Distortion Grid:</strong> This is a concept I snagged from various graphic design tools : any selection can be dragged in to a grid and then distorted.</li>
+      <li><strong>Replay Crops:</strong> every stroke is recorded, so a drawing can be redrawn at a new size or cropped without losing quality. (Results mixed on this one.)</li>
+      <li><strong>No layers:</strong> I know, I know, but I'm convinced that layers make artists think too much like engineers.</li>
     </ul>
   </div>
 </section>
 
 <section class="band" aria-labelledby="source-title">
   <div class="column">
-    <h2 id="source-title">Source code.</h2>
-    <p>Carnet is open source: <a href="https://github.com/laffan/carnet">github.com/laffan/carnet</a>.</p>
+    <h2 id="source-title">Help me test!</h2>
+    <p>Carnet is available for testing using Apple Testflight.</p>
   </div>
 </section>
 
