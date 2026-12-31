@@ -77,20 +77,85 @@
   filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.6));
 }
 
-/* Narrower: the two columns side by side above the phone. */
+.mockup-frame { position: relative; }
+
+/* Phones and narrow windows: no columns. A red dot for each feature on the
+   screen instead, placed by features.js; a tap shows the feature's name and
+   line in a bubble above the dot, and its outline on the screen. The dots
+   look like the ones on the Carnet page's screenshot. */
+.mockup-dot, .mockup-tip, .mockup-area { display: none; }
 @media (max-width: 900px) {
-  .mockup {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 8px 28px;
-    max-width: 620px;
+  .mockup { display: block; max-width: none; }
+  .mockup-features, .mockup-pointer { display: none; }
+  .mockup-frame { width: min(360px, 78vw); margin: 0 auto; }
+
+  .mockup-dot {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    width: 16px; height: 16px; padding: 0;
+    transform: translate(-50%, -50%);
+    border: 2px solid #fff; border-radius: 50%;
+    background: #e0262e;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, .45);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    animation: mockup-pulse 2.4s ease-out infinite;
   }
-  .mockup-phone { grid-column: 1 / -1; grid-row: 2; width: min(360px, 78vw); margin: 32px auto 0; }
-  .mockup-features { margin: 0; grid-row: 1; }
-  .mockup-features.left { grid-column: 1; }
-  .mockup-features.right { grid-column: 2; }
-  .mockup-features.left { text-align: left; }
-  .mockup-features li { margin-bottom: 14px; font-size: 15px; }
+  .toured .mockup-dot { animation: none; }
+  .mockup-dot:focus { outline: none; }
+  .mockup-dot:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .mockup-dot.on { background: #fff; border-color: #e0262e; }
+
+  /* The outline round the control a dot names, while its bubble is open. */
+  .mockup-area {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    border: 2px solid var(--accent);
+    filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.6));
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+  .tip-on .mockup-area { opacity: 1; }
+
+  /* The bubble. Taps go through it to any dot underneath. */
+  .mockup-tip {
+    display: block;
+    position: absolute;
+    z-index: 3;
+    left: 0; top: 0;
+    width: min(240px, 100%);
+    box-sizing: border-box;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: rgba(20, 20, 19, .95);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+    color: #ecebe7;
+    font: 400 14px/1.45 var(--sans);
+    text-align: left;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+  .mockup-tip strong { display: block; color: #fff; font-weight: 600; margin-bottom: 2px; }
+  .mockup-tip::after {
+    content: "";
+    position: absolute;
+    left: var(--arrow-x, 50%); top: 100%;
+    margin-left: -7px;
+    border: 7px solid transparent;
+    border-top-color: rgba(20, 20, 19, .95);
+  }
+  .tip-on .mockup-tip { opacity: 1; transform: none; }
 }
+@keyframes mockup-pulse {
+  0% { box-shadow: 0 1px 5px rgba(0, 0, 0, .45), 0 0 0 0 rgba(224, 38, 46, .55); }
+  70%, 100% { box-shadow: 0 1px 5px rgba(0, 0, 0, .45), 0 0 0 10px rgba(224, 38, 46, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .mockup-dot { animation: none; } }
 
 @media (max-width: 600px) {
   .mockup { margin-bottom: -24px; }

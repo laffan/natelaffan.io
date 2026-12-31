@@ -62,4 +62,83 @@
   }
   window.addEventListener("resize", draw);
   phone.addEventListener("load", draw);
+
+  // Phones: a red dot on the screen for each feature, just above the middle
+  // of its outline. Tapping one shows the feature's name and line in a
+  // bubble above it, with the outline round the control; tapping it again,
+  // or anywhere else, closes it. The dots and bubble are hidden on wider
+  // screens by style.css, so this only matters at 900px or less.
+  const frame = section.querySelector(".mockup-frame");
+  if (!frame) return;
+  const area = document.createElement("div");
+  area.className = "mockup-area";
+  area.setAttribute("aria-hidden", "true");
+  const tip = document.createElement("div");
+  tip.className = "mockup-tip";
+  tip.setAttribute("aria-live", "polite");
+  frame.append(area);
+  let open = null;
+
+  const dots = items.map((li) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "mockup-dot";
+    const x = parseFloat(li.dataset.x), y = parseFloat(li.dataset.y);
+    const h = parseFloat(li.dataset.h || 0);
+    dot.style.left = x + "%";
+    dot.style.top = (y - h / 2) + "%";
+    dot.setAttribute("aria-label", (li.querySelector("strong") || li).textContent.trim());
+    dot.setAttribute("aria-expanded", "false");
+    dot.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (open && open.dot === dot) close(); else openDot(dot, li);
+    });
+    frame.append(dot);
+    return dot;
+  });
+  frame.append(tip);
+
+  function place() {
+    if (!open) return;
+    const fw = frame.clientWidth;
+    const dx = open.dot.offsetLeft, dy = open.dot.offsetTop;
+    const tw = tip.offsetWidth;
+    const left = Math.max(0, Math.min(fw - tw, dx - tw / 2));
+    tip.style.left = left + "px";
+    tip.style.top = (dy - open.dot.offsetHeight / 2 - 12 - tip.offsetHeight) + "px";
+    tip.style.setProperty("--arrow-x", (dx - left) + "px");
+    const w = parseFloat(open.li.dataset.w || 0), h = parseFloat(open.li.dataset.h || 0);
+    area.style.borderRadius = Math.min(w * fw, h * frame.clientHeight) / 200 + "px";
+  }
+
+  function openDot(dot, li) {
+    if (open) open.dot.setAttribute("aria-expanded", "false");
+    open = { dot, li };
+    dot.setAttribute("aria-expanded", "true");
+    for (const d of dots) d.classList.toggle("on", d === dot);
+    section.classList.add("toured"); // the dots stop pulsing once one is tapped
+    tip.innerHTML = li.innerHTML;
+    const w = parseFloat(li.dataset.w || 0), h = parseFloat(li.dataset.h || 0);
+    Object.assign(area.style, {
+      left: (parseFloat(li.dataset.x) - w / 2) + "%", top: (parseFloat(li.dataset.y) - h / 2) + "%",
+      width: w + "%", height: h + "%",
+    });
+    frame.classList.add("tip-on");
+    place();
+  }
+
+  function close() {
+    if (!open) return;
+    open.dot.setAttribute("aria-expanded", "false");
+    open.dot.classList.remove("on");
+    open = null;
+    frame.classList.remove("tip-on");
+  }
+
+  document.addEventListener("click", close);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  window.addEventListener("resize", () => {
+    if (open && !frame.querySelector(".mockup-dot").offsetParent) close(); // went wide
+    else place();
+  });
 })();
