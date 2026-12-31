@@ -4,26 +4,95 @@
   --accent-soft: rgba(179, 38, 30, 0.28);
 }
 
-/* The app on an iPhone, under the title. The next section is pulled up
-   over the phone's bottom edge, with a soft shadow along that edge. */
+/* The app on an iPhone, under the title, with a column of features on
+   either side. The next section is pulled up over the phone's bottom edge,
+   with a soft shadow along that edge. */
 .hero { padding-bottom: 48px; }
 .mockup {
   position: relative;
   z-index: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(360px, 78vw) minmax(0, 1fr);
+  align-items: end;
+  gap: 48px;
+  max-width: var(--wide);
+  margin: 0 auto -32px;
   padding: 0 20px;
-  margin-bottom: -32px;
-  text-align: center;
 }
-.mockup img {
+.mockup-phone {
   display: block;
-  width: min(360px, 78vw);
+  width: 100%;
   height: auto;
-  margin: 0 auto;
 }
 .mockup + .band {
   position: relative;
   z-index: 1;
   box-shadow: 0 -22px 32px -26px rgba(0, 0, 0, 0.35);
+}
+
+/* The features: a name and a line about it. */
+.mockup-features {
+  list-style: none;
+  margin: 0 0 120px;
+  padding: 0;
+}
+.mockup-features.left { text-align: right; }
+.mockup-features li {
+  margin: 0 0 26px;
+  padding: 4px 0;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.45;
+  cursor: default;
+  outline: none;
+  transition: color 160ms ease;
+}
+.mockup-features strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  transition: color 160ms ease;
+}
+.mockup-features li.on strong { color: var(--accent); }
+
+/* The line from a feature to where it is on the screen, drawn by features.js. */
+.mockup-pointer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.mockup-pointer.on { opacity: 1; }
+.mockup-pointer line { stroke: var(--accent); stroke-width: 1.5; }
+.mockup-pointer .from { fill: var(--accent); }
+.mockup-pointer .to {
+  fill: var(--accent);
+  stroke: #fff;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4));
+}
+
+/* Narrower: the two columns side by side above the phone. */
+@media (max-width: 900px) {
+  .mockup {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 28px;
+    max-width: 620px;
+  }
+  .mockup-phone { grid-column: 1 / -1; grid-row: 2; width: min(360px, 78vw); margin: 32px auto 0; }
+  .mockup-features { margin: 0; grid-row: 1; }
+  .mockup-features.left { grid-column: 1; }
+  .mockup-features.right { grid-column: 2; }
+  .mockup-features.left { text-align: left; }
+  .mockup-features li { margin-bottom: 14px; font-size: 15px; }
+}
+
+@media (max-width: 600px) {
+  .mockup { margin-bottom: -24px; }
 }
 
 /* The footer: the links, then the top of a worn camera sitting on the
@@ -34,8 +103,4 @@
   width: min(560px, 90%);
   height: auto;
   margin: 40px auto 0;
-}
-
-@media (max-width: 600px) {
-  .mockup { margin-bottom: -24px; }
 }
