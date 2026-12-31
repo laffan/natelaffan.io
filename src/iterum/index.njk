@@ -1,0 +1,63 @@
+---
+permalink: /iterum/
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iterum</title>
+  <meta name="description" content="Iterum is a minimalist iPhone camera: a square frame, one button, and one built-in film look applied before the photo is saved.">
+  <link rel="icon" href="/iterum/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/app-page/app-page.css">
+  <link rel="stylesheet" href="/iterum/style.css?v=3">
+  <script src="/assets/dev/static-tweaker.js" defer></script><!-- dev only: runs on *.vercel.app and localhost, see README -->
+</head>
+<body>
+<a class="back" href="/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>Back to Apps</a>
+<header class="hero">
+  <img class="app-icon" src="/iterum/icon.png" alt="The Iterum icon: a worn red button set in a black metal ring, like an old camera's shutter release" width="256" height="256">
+  <h1>Iterum</h1>
+  <p class="tagline">The photo app I wanted all along.</p>
+  <p class="meta"><span>iPhone</span><span>iOS 17 or later</span></p>
+</header>
+
+<!-- The app on an iPhone. Its bottom edge slips under the next section;
+     change how much with .mockup's margin-bottom in style.css. -->
+<section class="mockup" aria-label="A look at Iterum">
+  <img src="/iterum/mockup.webp" alt="Iterum on an iPhone: a photo of a beach under a rainbow in the square viewfinder, the exposure readout and shutter below it, and the roll of recent photos along the bottom" width="1000" height="2069">
+</section>
+
+<section class="band alt" aria-labelledby="intro-title">
+  <div class="column">
+    <p class="eyebrow">For photographers</p>
+    <h2 id="intro-title">Filters process the RAW capture by default.</h2>
+    <p>Iterum is a minimalist camera: black screen, square frame, one button. The shutter asks the sensor for Bayer RAW, not Apple ProRAW, and develops it in the app with Apple's processing switched off: no noise reduction, sharpening, detail enhancement, local tone mapping or gamut mapping. The film look is applied to that development and saved as a square JPEG.</p>
+    <p>The DNG is kept beside it, so any frame can be <strong>re-developed later</strong> with different settings or a different look. It travels with an XMP sidecar, so it opens in Lightroom already square and close to the in-app grade.</p>
+    <p>When you'd rather start from Apple's rendering, the <strong>JPG</strong> button beside the shutter takes a full-resolution JPEG from Apple's own pipeline and grades that with the same look. It is quicker, but there is no negative behind it, so it can't be re-developed.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="features-title">
+  <div class="column">
+    <h2 id="features-title">A few things it does.</h2>
+    <ul>
+      <li><strong>RAW:</strong> Iterum develops the sensor's RAW itself, with Apple's noise reduction, sharpening and tone mapping switched off.</li>
+      <li><strong>Long and double exposures:</strong> exposures of two to thirty seconds, built up frame by frame, and two frames added together the way film adds them.</li>
+      <li><strong>Develop:</strong> Lightroom-style sliders over the look, for the live view or any photo already taken. Every photo stores its settings in its EXIF.</li>
+      <li><strong>Indoor, Night and Infrared:</strong> three small corrections laid over the look.</li>
+      <li><strong>Quick to reach:</strong> either volume button is the shutter, and Iterum can replace the camera button on the Lock Screen.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <nav><a href="/">Apps</a><a href="https://github.com/laffan/iterum">Source</a><a href="https://github.com/laffan/iterum/issues">Contact</a><a href="/iterum/privacy/">Privacy</a></nav>
+  <img class="footer-camera" src="/iterum/camera-top.webp" alt="" width="560" height="80">
+</footer>
+</body>
+</html>

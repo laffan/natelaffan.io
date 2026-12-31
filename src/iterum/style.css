@@ -1,0 +1,41 @@
+/* Iterum: settings for the shared app-page template (/assets/app-page/). */
+:root {
+  --accent: #b3261e;
+  --accent-soft: rgba(179, 38, 30, 0.28);
+}
+
+/* The app on an iPhone, under the title. The next section is pulled up
+   over the phone's bottom edge, with a soft shadow along that edge. */
+.hero { padding-bottom: 48px; }
+.mockup {
+  position: relative;
+  z-index: 0;
+  padding: 0 20px;
+  margin-bottom: -72px;
+  text-align: center;
+}
+.mockup img {
+  display: block;
+  width: min(360px, 78vw);
+  height: auto;
+  margin: 0 auto;
+}
+.mockup + .band {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 -22px 32px -26px rgba(0, 0, 0, 0.35);
+}
+
+/* The footer: the links, then the top of a worn camera sitting on the
+   page's bottom edge. */
+.site-footer { padding-bottom: 0; }
+.footer-camera {
+  display: block;
+  width: min(560px, 90%);
+  height: auto;
+  margin: 40px auto 0;
+}
+
+@media (max-width: 600px) {
+  .mockup { margin-bottom: -48px; }
+}

@@ -48,7 +48,7 @@ python3 tools/apply-tweaks.py edits.txt --dry-run
 python3 tools/apply-tweaks.py edits.txt
 ```
 
-`tools/apply-tweaks.py` finds each page's 11ty source (and the layouts in `src/_includes`, where the header lives) and writes the edits there with Static Tweaker's own `apply.py`. Review `git diff`, then commit to the branch. The script is `src/assets/dev/static-tweaker.js`; the script tag is in `src/_includes/base.njk`, `src/carnet/index.njk` and the Carnet privacy page.
+`tools/apply-tweaks.py` finds each page's 11ty source (and the layouts in `src/_includes`, where the header lives) and writes the edits there with Static Tweaker's own `apply.py`. Review `git diff`, then commit to the branch. The script is `src/assets/dev/static-tweaker.js`; the script tag is in `src/_includes/base.njk`, `src/carnet/index.njk`, `src/iterum/index.njk` and the two privacy pages.
 
 ## Preview a branch
 
