@@ -3,6 +3,61 @@
 .hero h1 { line-height: 0; margin-bottom: 18px; }
 .wordmark { display: block; width: min(340px, 70vw); height: auto; margin: 0 auto; filter: var(--wordmark-filter, none); }
 
+/* The screenshot under the title, tucked a little under the band below
+   it, with red dots that show a feature's name and a line on hover, on
+   focus or when tapped. */
+.hero { padding-bottom: 48px; }
+.tour { position: relative; z-index: 0; padding: 0 20px; margin-bottom: -56px; }
+.tour + .band { position: relative; z-index: 1; box-shadow: 0 -22px 32px -26px rgba(0, 0, 0, .35); }
+.tour-frame { position: relative; max-width: var(--wide); margin: 0 auto; }
+.tour-frame > img {
+  display: block; width: 100%; height: auto;
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.07);
+}
+.tour-dot {
+  position: absolute;
+  width: 24px; height: 24px; padding: 0;
+  transform: translate(-50%, -50%);
+  border: 3px solid #fff; border-radius: 50%;
+  background: #e0262e;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  cursor: pointer;
+  animation: tour-pulse 2.4s ease-out infinite;
+}
+.tour-dot:hover, .tour-dot:focus-visible, .tour-dot:focus { z-index: 2; animation: none; outline: none; }
+@keyframes tour-pulse {
+  0% { box-shadow: 0 2px 8px rgba(0, 0, 0, .35), 0 0 0 0 rgba(224, 38, 46, .55); }
+  70%, 100% { box-shadow: 0 2px 8px rgba(0, 0, 0, .35), 0 0 0 14px rgba(224, 38, 46, 0); }
+}
+.tour-tip {
+  position: absolute;
+  left: calc(100% + 12px); top: 50%;
+  width: 250px;
+  transform: translate(-4px, -50%);
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: rgba(20, 20, 19, .95);
+  color: #ecebe7;
+  font: 400 14px/1.45 var(--sans);
+  text-align: left;
+  opacity: 0; pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+.tour-tip strong { display: block; color: #fff; font-weight: 600; margin-bottom: 2px; }
+.tour-dot.tip-below .tour-tip { left: 50%; top: calc(100% + 12px); transform: translate(-50%, -4px); }
+.tour-dot:hover .tour-tip, .tour-dot:focus .tour-tip { opacity: 1; transform: translate(0, -50%); }
+.tour-dot.tip-below:hover .tour-tip, .tour-dot.tip-below:focus .tour-tip { transform: translate(-50%, 0); }
+@media (max-width: 600px) {
+  .tour { margin-bottom: -32px; }
+  .tour-frame > img { border-radius: 10px 10px 0 0; }
+  .tour-dot { width: 18px; height: 18px; border-width: 2px; }
+  .tour-tip { width: 190px; font-size: 13px; }
+  .tour-dot.tip-below .tour-tip { left: auto; right: -10px; transform: translate(0, -4px); }
+  .tour-dot.tip-below:hover .tour-tip, .tour-dot.tip-below:focus .tour-tip { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tour-dot { animation: none; } }
+
 /* A feature whose clip isn't there yet. */
 .feature-player .frame { position: relative; }
 .feature-player .frame.missing::after {

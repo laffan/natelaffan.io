@@ -32,4 +32,5 @@
     background: repeating-linear-gradient(135deg, #222220 0 14px, #1b1b1a 14px 28px);
   }
   .nb-controls button { background: var(--band-alt); }
+  .tour-frame > img { box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08); }
 }
