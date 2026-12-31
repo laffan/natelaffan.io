@@ -14,8 +14,8 @@ eleventyExcludeFromCollections: true
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/assets/app-page/app-page.css">
-  <link rel="stylesheet" href="/iterum/style.css?v=8">
-  <script src="/iterum/features.js?v=4" defer></script>
+  <link rel="stylesheet" href="/iterum/style.css?v=9">
+  <script src="/iterum/features.js?v=5" defer></script>
   <script src="/assets/dev/static-tweaker.js" defer></script><!-- dev only: runs on *.vercel.app and localhost, see README -->
 </head>
 <body>
@@ -35,12 +35,13 @@ eleventyExcludeFromCollections: true
      The phone's bottom edge slips under the next section; change how much
      with .mockup's margin-bottom in style.css.
      On phones (900px wide or less) the columns are hidden and features.js puts
-     a red dot on the screen for each feature instead, just above its outline;
+     a red dot on the screen for each feature instead, just above its outline
+     (or at data-dot-y, % of the picture's height, where dots would crowd);
      tapping a dot shows the same name and line. -->
 <section class="mockup" aria-label="A look at Iterum">
   <ul class="mockup-features left">
     <li tabindex="0" data-x="54.9" data-y="64.7" data-w="7.6" data-h="3.7"><strong>Long exposure</strong> Two to thirty seconds, built up frame by frame.</li>
-    <li tabindex="0" data-x="61.5" data-y="64.7" data-w="7.6" data-h="3.7"><strong>Double exposure</strong> Two RAW frames developed together, matched against my DSLR.</li>
+    <li tabindex="0" data-x="61.5" data-y="64.7" data-w="7.6" data-h="3.7" data-dot-y="60.4"><strong>Double exposure</strong> Two RAW frames developed together, matched against my DSLR.</li>
     <li tabindex="0" data-x="68.4" data-y="64.7" data-w="7.6" data-h="3.7"><strong>Optional 4:5</strong> Sometimes you don't want square. </li>
     <li tabindex="0" data-x="34.3" data-y="73.2" data-w="10.4" data-h="5"><strong>Black and white</strong> Shoot in black and white and capture color-free RAW files.</li>
     <li tabindex="0" data-x="29.4" data-y="86" data-w="7.6" data-h="3.7"><strong>Likes</strong> Used “liked” photos as a reverse filter when deleting images.</li>

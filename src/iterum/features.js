@@ -63,8 +63,9 @@
   window.addEventListener("resize", draw);
   phone.addEventListener("load", draw);
 
-  // Phones: a red dot on the screen for each feature, just above the middle
-  // of its outline. Tapping one shows the feature's name and line in a
+  // Phones: a red dot on the screen for each feature, sitting on the middle
+  // of its outline's top edge (or at data-dot-y, a percentage of the
+  // picture's height, where dots would crowd). Tapping one shows the feature's name and line in a
   // bubble above it, with the outline round the control; tapping it again,
   // or anywhere else, closes it. The dots and bubble are hidden on wider
   // screens by style.css, so this only matters at 900px or less.
@@ -86,7 +87,7 @@
     const x = parseFloat(li.dataset.x), y = parseFloat(li.dataset.y);
     const h = parseFloat(li.dataset.h || 0);
     dot.style.left = x + "%";
-    dot.style.top = (y - h / 2) + "%";
+    dot.style.top = (li.dataset.dotY ? parseFloat(li.dataset.dotY) : y - h / 2) + "%";
     dot.setAttribute("aria-label", (li.querySelector("strong") || li).textContent.trim());
     dot.setAttribute("aria-expanded", "false");
     dot.addEventListener("click", (e) => {
@@ -101,11 +102,12 @@
   function place() {
     if (!open) return;
     const fw = frame.clientWidth;
-    const dx = open.dot.offsetLeft, dy = open.dot.offsetTop;
+    const f = frame.getBoundingClientRect(), d = open.dot.getBoundingClientRect();
+    const dx = d.left + d.width / 2 - f.left;
     const tw = tip.offsetWidth;
     const left = Math.max(0, Math.min(fw - tw, dx - tw / 2));
     tip.style.left = left + "px";
-    tip.style.top = (dy - open.dot.offsetHeight / 2 - 12 - tip.offsetHeight) + "px";
+    tip.style.top = (d.top - f.top - 10 - tip.offsetHeight) + "px";
     tip.style.setProperty("--arrow-x", (dx - left) + "px");
     const w = parseFloat(open.li.dataset.w || 0), h = parseFloat(open.li.dataset.h || 0);
     area.style.borderRadius = Math.min(w * fw, h * frame.clientHeight) / 200 + "px";
