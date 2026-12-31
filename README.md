@@ -32,7 +32,7 @@ Then open http://localhost:8080.
 
 The Carnet page is `src/carnet/index.njk`, at `natelaffan.io/carnet/`. It uses the app-page styles from the apps site (`src/assets/app-page/`).
 
-- **Feature clips:** the list of features beside the video is in `src/carnet/index.njk`; each button names its clip with `data-clip`. Save the clips as `src/carnet/videos/<clip>.mp4` and their first frames as `src/carnet/posters/<clip>.jpg` (for example `videos/wet-ink.mp4` and `posters/wet-ink.jpg`). A feature without its clip shows "Clip to come".
+- **Feature clips:** the list of features beside the video is in `src/carnet/index.njk`; each button names its clip with `data-clip`. Save the clips as `src/carnet/videos/<clip>.mp4` and their first frames as `src/carnet/posters/<clip>.jpg` (for example `videos/mixable-ink.mp4` and `posters/mixable-ink.jpg`). A feature without its clip shows "Clip to come".
 - **Notebook spreads:** put the notebook's spreads in `src/carnet/notebook/`, one picture to a spread with both pages side by side, as Carnet exports an open notebook page. Name them so they sort in reading order: `01.jpg`, `02.jpg`, `03.jpg` and so on (JPEG, PNG or WebP, all one size). Open, the notebook looks as it does in Carnet: rounded corners, the fold, and the cover's leather round the spread, drawn with Carnet's own recipe. The first spread sets its shape and which of Carnet's covers it wears. Until there are spreads, it shows blank dot paper.
 
 ## Propose content changes (Static Tweaker)
