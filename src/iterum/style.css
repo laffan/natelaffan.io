@@ -11,7 +11,7 @@
   position: relative;
   z-index: 0;
   padding: 0 20px;
-  margin-bottom: -72px;
+  margin-bottom: -32px;
   text-align: center;
 }
 .mockup img {
@@ -37,5 +37,5 @@
 }
 
 @media (max-width: 600px) {
-  .mockup { margin-bottom: -48px; }
+  .mockup { margin-bottom: -24px; }
 }
