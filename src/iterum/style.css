@@ -69,7 +69,7 @@
 .mockup-pointer.on { opacity: 1; }
 .mockup-pointer line { stroke: var(--accent); stroke-width: 1.5; }
 .mockup-pointer .from { fill: var(--accent); }
-/* An open ring round the control, so the icon stays visible inside it. */
+/* An open outline round the whole control, so it stays visible inside. */
 .mockup-pointer .to {
   fill: none;
   stroke: var(--accent);

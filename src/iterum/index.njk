@@ -14,8 +14,8 @@ eleventyExcludeFromCollections: true
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/assets/app-page/app-page.css">
-  <link rel="stylesheet" href="/iterum/style.css?v=6">
-  <script src="/iterum/features.js?v=2" defer></script>
+  <link rel="stylesheet" href="/iterum/style.css?v=7">
+  <script src="/iterum/features.js?v=3" defer></script>
   <script src="/assets/dev/static-tweaker.js" defer></script><!-- dev only: runs on *.vercel.app and localhost, see README -->
 </head>
 <body>
@@ -28,25 +28,26 @@ eleventyExcludeFromCollections: true
 </header>
 
 <!-- The app on an iPhone, with a column of features on either side. Hovering
-     (or tapping) a feature draws a line to it on the screen: data-x and data-y
-     are where it sits, as a percentage of the picture's width and height.
+     (or tapping) a feature draws a line to a red outline round it on the screen:
+     data-x and data-y are the middle of the outline, data-w and data-h its
+     size, all as a percentage of the picture's width and height.
      The phone's bottom edge slips under the next section; change how much
      with .mockup's margin-bottom in style.css. -->
 <section class="mockup" aria-label="A look at Iterum">
   <ul class="mockup-features left">
-    <li tabindex="0" data-x="54.9" data-y="64.7"><strong>Long exposure</strong> Two to thirty seconds, built up frame by frame.</li>
-    <li tabindex="0" data-x="61.5" data-y="64.7"><strong>Double exposure</strong> Two frames added together, the way film adds them.</li>
-    <li tabindex="0" data-x="68.4" data-y="64.7"><strong>4:5 frames</strong> A quarter taller than the square, so more of the sensor.</li>
-    <li tabindex="0" data-x="88" data-y="86"><strong>Snapshots</strong> The frame the app froze on when you put the phone away, kept instead of thrown out.</li>
+    <li tabindex="0" data-x="54.9" data-y="64.7" data-w="7.6" data-h="3.7"><strong>Long exposure</strong> Two to thirty seconds, built up frame by frame.</li>
+    <li tabindex="0" data-x="61.5" data-y="64.7" data-w="7.6" data-h="3.7"><strong>Double exposure</strong> Two frames added together, the way film adds them.</li>
+    <li tabindex="0" data-x="68.4" data-y="64.7" data-w="7.6" data-h="3.7"><strong>4:5 frames</strong> A quarter taller than the square, so more of the sensor.</li>
+    <li tabindex="0" data-x="88" data-y="86" data-w="7.6" data-h="3.7"><strong>Snapshots</strong> The frame the app froze on when you put the phone away, kept instead of thrown out.</li>
   </ul>
   <img class="mockup-phone" src="/iterum/mockup.webp" alt="Iterum on an iPhone: a photo of a beach under a rainbow in the square viewfinder, the exposure readout and shutter below it, and the roll of recent photos along the bottom" width="1000" height="2069">
   <ul class="mockup-features right">
-    <li tabindex="0" data-x="15" data-y="73.2"><strong>Manual control</strong> Set shutter speed and ISO yourself, or leave either on auto.</li>
-    <li tabindex="0" data-x="39.1" data-y="64.7"><strong>Indoor, Night and Infrared</strong> Three small corrections laid over the film look.</li>
-    <li tabindex="0" data-x="14" data-y="86"><strong>Develop</strong> Lightroom-style sliders for the live view or any photo already taken.</li>
-    <li tabindex="0" data-x="47" data-y="82.1"><strong>Lenses</strong> One dot for each of the phone's lenses, and a flower for macro.</li>
+    <li tabindex="0" data-x="15" data-y="73.2" data-w="14" data-h="13.5"><strong>Manual control</strong> Set shutter speed and ISO yourself, or leave either on auto.</li>
+    <li tabindex="0" data-x="39.1" data-y="64.7" data-w="22" data-h="3.7"><strong>Indoor, Night and Infrared</strong> Three small corrections laid over the film look.</li>
+    <li tabindex="0" data-x="15.8" data-y="86" data-w="19" data-h="3.1"><strong>Develop</strong> Lightroom-style sliders for the live view or any photo already taken.</li>
+    <li tabindex="0" data-x="50.2" data-y="82.1" data-w="25" data-h="3.1"><strong>Lenses</strong> One dot for each of the phone's lenses, and a flower for macro.</li>
   </ul>
-  <svg class="mockup-pointer" aria-hidden="true"><line></line><circle class="from" r="3"></circle><circle class="to" r="14"></circle></svg>
+  <svg class="mockup-pointer" aria-hidden="true"><line></line><circle class="from" r="3"></circle><rect class="to"></rect></svg>
 </section>
 
 <section class="band alt" aria-labelledby="intro-title">

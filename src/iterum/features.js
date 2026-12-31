@@ -1,6 +1,7 @@
 // Iterum: the features beside the phone. Hovering one, focusing it or
-// tapping it draws a line from it to where it is on the screen. Each
-// feature's place is its data-x / data-y, a percentage of the picture.
+// tapping it draws a line from it to a red outline round where it is on the
+// screen. data-x / data-y are the outline's middle and data-w / data-h its
+// size, as percentages of the picture.
 (function () {
   const section = document.querySelector(".mockup");
   if (!section) return;
@@ -26,13 +27,16 @@
     else if (li.left >= img.right) { sx = li.left - gap; sy = label.top + label.height / 2; }
     else { sx = label.left + Math.min(label.width, 60) / 2; sy = li.bottom + 4; }
     const set = (el, attrs) => { for (const k in attrs) el.setAttribute(k, attrs[k]); };
-    // The line stops at the ring's edge, so it doesn't cross the icon.
-    const r = parseFloat(to.getAttribute("r")) || 0;
-    const len = Math.hypot(tx - sx, ty - sy) || 1;
-    const ex = tx - (tx - sx) * r / len, ey = ty - (ty - sy) * r / len;
+    // The outline round the area, and the line stopping at its edge.
+    const w = img.width * parseFloat(active.dataset.w || 0) / 100;
+    const h = img.height * parseFloat(active.dataset.h || 0) / 100;
+    const dx = sx - tx, dy = sy - ty;
+    const t = Math.min(dx ? (w / 2) / Math.abs(dx) : Infinity, dy ? (h / 2) / Math.abs(dy) : Infinity, 1);
+    const ex = tx + dx * t, ey = ty + dy * t;
     set(line, { x1: sx - box.left, y1: sy - box.top, x2: ex - box.left, y2: ey - box.top });
+    set(to, { x: tx - w / 2 - box.left, y: ty - h / 2 - box.top, width: w, height: h,
+      rx: Math.min(w, h) / 2, ry: Math.min(w, h) / 2 });
     set(from, { cx: sx - box.left, cy: sy - box.top });
-    set(to, { cx: tx - box.left, cy: ty - box.top });
   }
 
   function show(li) {
