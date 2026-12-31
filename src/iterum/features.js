@@ -26,7 +26,11 @@
     else if (li.left >= img.right) { sx = li.left - gap; sy = label.top + label.height / 2; }
     else { sx = label.left + Math.min(label.width, 60) / 2; sy = li.bottom + 4; }
     const set = (el, attrs) => { for (const k in attrs) el.setAttribute(k, attrs[k]); };
-    set(line, { x1: sx - box.left, y1: sy - box.top, x2: tx - box.left, y2: ty - box.top });
+    // The line stops at the ring's edge, so it doesn't cross the icon.
+    const r = parseFloat(to.getAttribute("r")) || 0;
+    const len = Math.hypot(tx - sx, ty - sy) || 1;
+    const ex = tx - (tx - sx) * r / len, ey = ty - (ty - sy) * r / len;
+    set(line, { x1: sx - box.left, y1: sy - box.top, x2: ex - box.left, y2: ey - box.top });
     set(from, { cx: sx - box.left, cy: sy - box.top });
     set(to, { cx: tx - box.left, cy: ty - box.top });
   }

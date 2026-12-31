@@ -69,11 +69,12 @@
 .mockup-pointer.on { opacity: 1; }
 .mockup-pointer line { stroke: var(--accent); stroke-width: 1.5; }
 .mockup-pointer .from { fill: var(--accent); }
+/* An open ring round the control, so the icon stays visible inside it. */
 .mockup-pointer .to {
-  fill: var(--accent);
-  stroke: #fff;
+  fill: none;
+  stroke: var(--accent);
   stroke-width: 2.5;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4));
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.6));
 }
 
 /* Narrower: the two columns side by side above the phone. */
