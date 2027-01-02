@@ -22,8 +22,8 @@ screens:
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/assets/app-page/app-page.css">
-  <link rel="stylesheet" href="/floodfill/style.css?v=1">
-  <script src="/floodfill/floodfill.js?v=1" defer></script>
+  <link rel="stylesheet" href="/floodfill/style.css?v=2">
+  <script src="/floodfill/floodfill.js?v=2" defer></script>
   <script src="/assets/dev/static-tweaker.js" defer></script><!-- dev only: runs on *.vercel.app and localhost, see README -->
 </head>
 <body>
@@ -101,7 +101,7 @@ screens:
                 <g data-mode="additive">{% for t in screens %}{% if t.n >= s.n %}<use href="#ff-g{{ t.n }}" class="opaque"/>{% endif %}{% endfor %}</g>
                 <g data-mode="unchanged"><use href="#ff-g{{ s.n }}" class="opaque"/></g>
               </svg>
-              <span class="film-label"><i style="background: {{ s.color }}"></i>{{ s.n }} Color {{ s.n }}.png</span>
+              <span class="film-label"><i style="background: {{ s.color }}"></i>{{ s.n }}<span class="fname">&nbsp;Color {{ s.n }}.png</span></span>
             </button>
           </li>
           {%- endfor %}
@@ -151,7 +151,7 @@ screens:
           <defs>
             <g id="ff-motif">
               <path d="M12 66C16 38 36 16 66 12 64 42 42 64 12 66Z"/>
-              <path d="M10 70 38 42" class="stem"/>
+              <path d="M10 70 38 42" class="stem" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
               <circle cx="62" cy="60" r="7"/>
               <circle cx="22" cy="20" r="4"/>
             </g>
