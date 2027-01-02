@@ -1,30 +1,20 @@
-// Carnet page: the paper demo. Two rows of buttons pick a tool and a paper;
-// the sheet shows that stroke, from src/carnet/swatches/paper-<paper>-<tool>.webp.
+// Carnet page: the two demos in "Cut it up, line it up".
+// Each row of buttons picks a state; the SVG beside it shows it.
 (() => {
-  const demo = document.querySelector(".paper-demo");
-  if (!demo) return;
-  const img = demo.querySelector(".paper-sheet img");
-  const cap = demo.querySelector(".paper-sheet figcaption");
-  const name = (attr) => demo.querySelector(`[data-${attr}][aria-checked="true"]`).textContent;
+  const SVG = "http://www.w3.org/2000/svg";
+  const el = (name, attrs, parent) => {
+    const e = document.createElementNS(SVG, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
 
-  // Fetch every stroke up front, so a change shows at once.
-  for (const p of ["smooth", "graph", "coldpress"])
-    for (const t of ["pencil", "ink", "ink50", "ink100"]) new Image().src = `/carnet/swatches/paper-${p}-${t}.webp`;
-
-  function show() {
-    const { tool, paper } = demo.dataset;
-    img.src = `/carnet/swatches/paper-${paper}-${tool}.webp`;
-    img.alt = `A stroke of ${name("tool").toLowerCase()} on ${name("paper").toLowerCase()} paper`;
-    cap.textContent = `${name("tool")} on ${name("paper").toLowerCase()}`;
-  }
-
-  demo.querySelectorAll(".modes").forEach((group) => {
+  // Wires a row of radio buttons to `show(value)`, with arrow keys.
+  function radios(group, key, show) {
     const buttons = [...group.querySelectorAll("button")];
-    const key = buttons[0].dataset.tool ? "tool" : "paper";
     const pick = (b) => {
       buttons.forEach((x) => x.setAttribute("aria-checked", String(x === b)));
-      demo.dataset[key] = b.dataset[key];
-      show();
+      show(b.dataset[key]);
     };
     buttons.forEach((b, i) => {
       b.addEventListener("click", () => pick(b));
@@ -37,6 +27,156 @@
         pick(n);
       });
     });
-  });
-  show();
+    show(buttons[0].dataset[key]);
+  }
+
+  // Scissors ---------------------------------------------------------------
+  const cut = document.querySelector(".cut-demo");
+  if (cut) {
+    const row = cut.closest(".demo-row");
+    const caption = row.querySelector(".demo-caption");
+    const copies = cut.querySelector(".copies");
+    const edge = cut.querySelector(".grid-edge");
+    const W = 112, H = 79, COLS = 4, ROWS = 3, SX = 128, SY = 96;
+    const X0 = 320 - ((COLS - 1) * SX) / 2, Y0 = 190 - ((ROWS - 1) * SY) / 2;
+    // A fixed shuffle, so "Turn and tint" looks the same each time.
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const items = [];
+    for (let r = 0; r < ROWS; r++)
+      for (let c = 0; c < COLS; c++) {
+        const g = el("g", { class: "copy" }, copies);
+        const inner = el("g", {}, g);
+        el("image", { href: "/carnet/swatches/piece.png", x: -W / 2, y: -H / 2, width: W, height: H }, inner);
+        const dot = el("circle", { class: "copy-dot", r: 5 }, g);
+        items.push({ r, c, g, inner, dot, turn: rnd() * 60 - 30, size: 0.72 + rnd() * 0.42, tint: Math.floor(rnd() * 4) });
+      }
+    const CAPTIONS = {
+      cut: "Draw a closed outline round the marks and they lift off the page in a frame, to drag, turn with the knob, or scale from a corner.",
+      repeat: "Drag a repeat handle out past a corner and copies follow in a grid, one more for each step. Once placed, the copies are marks like any others.",
+      skew: "In Skew, drag any copy's blue dot and the whole grid leans and spreads so that copy goes where you put it.",
+      distort: "In Distort, each copy you drag stays put and the grid bends smoothly between them.",
+      shuffle: "Switch on Rotate, Scale or Tint and each copy is turned, sized or tinted at random, from tints you pick on a wheel.",
+    };
+    const place = (mode, it) => {
+      const { r, c } = it;
+      let x = X0 + c * SX, y = Y0 + r * SY, rot = 0, s = 1;
+      if (mode === "cut") {
+        const on = r === 1 && c === 1;
+        return { x: 320, y: 180, rot: 0, s: 1, show: on, dot: false };
+      }
+      if (mode === "skew") { x += (r - 1) * 52 - 24; y += (c - 1.5) * -14; }
+      if (mode === "distort") {
+        x += Math.sin((r + 0.4) * 1.9) * 26 * (c === 0 || c === COLS - 1 ? 0.3 : 1);
+        y += Math.sin((c + 0.6) * 1.5) * 20 * (r === 0 || r === ROWS - 1 ? 0.4 : 1);
+      }
+      if (mode === "shuffle") { rot = it.turn; s = it.size; }
+      return { x, y, rot, s, show: true, dot: mode !== "shuffle" && !(r === 0 && c === 0) };
+    };
+    const show = (mode) => {
+      cut.dataset.cut = mode;
+      caption.textContent = CAPTIONS[mode];
+      const corners = [];
+      for (const it of items) {
+        const p = place(mode, it);
+        it.g.style.transform = `translate(${p.x}px, ${p.y}px)`;
+        it.inner.style.transform = `rotate(${p.rot}deg) scale(${p.s})`;
+        it.g.style.opacity = p.show ? 1 : 0;
+        it.dot.style.opacity = p.dot ? 1 : 0;
+        it.inner.setAttribute("filter", mode === "shuffle" && it.tint ? `url(#tint-${it.tint})` : "");
+        corners.push(p);
+      }
+      // The copies' outer edge, dashed, round the grid.
+      if (mode === "cut" || mode === "shuffle") edge.setAttribute("d", "");
+      else {
+        const at = (r, c) => corners[r * COLS + c];
+        const ring = [];
+        for (let c = 0; c < COLS; c++) ring.push([at(0, c).x, at(0, c).y - H / 2 - 6]);
+        for (let r = 0; r < ROWS; r++) ring.push([at(r, COLS - 1).x + W / 2 + 6, at(r, COLS - 1).y]);
+        for (let c = COLS - 1; c >= 0; c--) ring.push([at(ROWS - 1, c).x, at(ROWS - 1, c).y + H / 2 + 6]);
+        for (let r = ROWS - 1; r >= 0; r--) ring.push([at(r, 0).x - W / 2 - 6, at(r, 0).y]);
+        edge.setAttribute("d", "M" + ring.map((p) => p.map((n) => n.toFixed(1)).join(" ")).join("L") + "Z");
+      }
+    };
+    radios(row.querySelector(".modes"), "cut", show);
+  }
+
+  // Ruler and stencils ------------------------------------------------------
+  const guide = document.querySelector(".guide-demo");
+  if (guide) {
+    const row = guide.closest(".demo-row");
+    const caption = row.querySelector(".demo-caption");
+    const art = guide.querySelector(".guide-art");
+    const CAPTIONS = {
+      ruler: "Start a stroke on or near its edge and it runs straight along it, however your hand wanders. Slide the markings with a finger; its inches are true to your iPad's screen.",
+      circle: "Start on the rim for a clean circle. Start inside the hole and your marks stay inside it, like a real stencil. Drag the rim to size it.",
+      square: "The same with a square hole, stretched into an oblong from any side or corner. Strokes follow its edge round the corners.",
+      curve: "A curve you shape yourself: tap its band to add a point, drag points to bend it, double tap one to take it away. Strokes run along either edge.",
+    };
+    // A wobbly version of a path through points, for "where your hand went".
+    const wobble = (pts, amp, seed0) => {
+      let s = seed0;
+      const r = () => ((s = (s * 16807) % 2147483647) / 2147483647 - 0.5);
+      return "M" + pts.map(([x, y], i) => `${(x + r() * amp).toFixed(1)} ${(y + (i ? r() * amp * 2 : 0)).toFixed(1)}`).join("L");
+    };
+    const draw = (path) => {
+      const len = path.getTotalLength();
+      path.style.strokeDasharray = len;
+      path.style.strokeDashoffset = len;
+      path.getBoundingClientRect();
+      path.style.transition = "stroke-dashoffset 1.1s ease-in-out 0.25s";
+      path.style.strokeDashoffset = 0;
+    };
+    const hatch = (clip, x0, x1, y0, y1) => {
+      const g = el("g", { "clip-path": `url(#${clip})` }, art);
+      let d = "";
+      for (let x = x0; x < x1; x += 13) d += `M${x} ${y1}L${x + (y1 - y0) * 0.5} ${y0}`;
+      return el("path", { class: "ink-line thin", d }, g);
+    };
+    const show = (kind) => {
+      guide.dataset.guide = kind;
+      caption.textContent = CAPTIONS[kind];
+      art.textContent = "";
+      const defs = el("defs", {}, art);
+      const inks = [];
+      if (kind === "ruler") {
+        const g = el("g", { transform: "rotate(-7 320 200)" }, art);
+        el("rect", { class: "guide-fill", x: 30, y: 190, width: 580, height: 62, rx: 3 }, g);
+        let d = "";
+        const inch = 128, step = inch / 16;
+        for (let i = 0; i * step <= 560; i++) {
+          const len = i % 16 === 0 ? 20 : i % 8 === 0 ? 14 : i % 4 === 0 ? 10 : i % 2 === 0 ? 7 : 4;
+          const x = 46 + i * step;
+          d += `M${x} 190v${len}M${x} 252v${-len}`;
+          if (i % 16 === 0) el("text", { class: "guide-num", x: x + 3, y: 227 }, g).textContent = i / 16;
+        }
+        el("path", { class: "guide-tick", d }, g);
+        el("path", { class: "hand-line", d: wobble([[70, 176], [170, 168], [270, 181], [370, 165], [470, 182], [570, 170]], 10, 3) }, g);
+        inks.push(el("path", { class: "ink-line", d: "M70 188L570 188" }, g));
+      } else if (kind === "circle" || kind === "square") {
+        const hole = kind === "circle"
+          ? "M320 100a90 90 0 1 0 0.01 0Z"
+          : "M228 102h184v168h-184Z";
+        el("path", { class: "guide-fill", "fill-rule": "evenodd", d: "M150 56h340a16 16 0 0 1 16 16v228a16 16 0 0 1-16 16h-340a16 16 0 0 1-16-16v-228a16 16 0 0 1 16-16Z" + hole }, art);
+        el("path", { class: "guide-edge", d: hole }, art);
+        const cp = el("clipPath", { id: "hole-" + kind }, defs);
+        el("path", { d: hole }, cp);
+        // Where the hand went: hatching well past the hole.
+        let d = "";
+        for (let x = 190; x < 430; x += 13) d += `M${x} 300L${x + 120} 70`;
+        el("path", { class: "hand-line thin", d }, art);
+        inks.push(hatch("hole-" + kind, 190, 430, 70, 300));
+        inks.push(el("path", { class: "ink-line", d: kind === "circle" ? "M320 102.5a87.5 87.5 0 1 0 0.01 0" : "M230.5 104.5h179v163h-179Z" }, art));
+      } else {
+        const c = "M70 250C150 110 250 100 330 190S500 290 580 130";
+        el("path", { class: "guide-band-edge", d: c }, art);
+        el("path", { class: "guide-band", d: c }, art);
+        for (const [x, y] of [[70, 250], [214, 132], [330, 190], [470, 258], [580, 130]]) el("circle", { class: "guide-point", cx: x, cy: y, r: 7 }, art);
+        el("path", { class: "hand-line", d: wobble([[66, 222], [120, 160], [180, 118], [250, 108], [310, 140], [360, 186], [420, 224], [480, 232], [530, 196], [566, 132]], 9, 11) }, art);
+        inks.push(el("path", { class: "ink-line", d: "M51 238C131 98 251 80 331 170S500 268 561 118" }, art));
+      }
+      inks.forEach(draw);
+    };
+    radios(row.querySelector(".modes"), "guide", show);
+  }
 })();

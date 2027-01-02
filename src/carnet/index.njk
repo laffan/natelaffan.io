@@ -130,45 +130,73 @@ eleventyExcludeFromCollections: true
   </div>
 </section>
 
-<!-- The paper demo: one stroke per tool on three papers, from Carnet's engine
-     (src/carnet/swatches/paper-<paper>-<tool>.webp). carnet.js swaps them. -->
-<section class="band alt paper-band" aria-labelledby="paper-title">
+<!-- Selection and guides. The scissors demo lays out copies of
+     swatches/piece.png (a piece of wet paint from Carnet's engine); the guides
+     demo draws each guide in the app's pale blue. Both are in carnet.js. -->
+<section class="band alt cut-band" aria-labelledby="cut-title">
   <div class="column wide">
     <div class="intro">
-      <p class="eyebrow">Pick your paper</p>
-      <h2 id="paper-title">Same stroke, different paper</h2>
-      <p>Carnet has smooth, graph, dot and cold-press watercolor paper, each light or dark, and every one takes a mark its own way. Graphite skips over the bumps of cold-press, and watery ink settles into them. Pick a tool and a paper to compare.</p>
-    </div>
-    <div class="paper-demo" data-tool="pencil" data-paper="smooth">
-      <div class="paper-controls">
-        <div class="modes" role="radiogroup" aria-label="Tool">
-          <button type="button" role="radio" aria-checked="true" data-tool="pencil">Pencil 4B</button>
-          <button type="button" role="radio" aria-checked="false" data-tool="ink">Ink</button>
-          <button type="button" role="radio" aria-checked="false" data-tool="ink50">Ink, half water</button>
-          <button type="button" role="radio" aria-checked="false" data-tool="ink100">Ink, all water</button>
-        </div>
-        <div class="modes" role="radiogroup" aria-label="Paper">
-          <button type="button" role="radio" aria-checked="true" data-paper="smooth">Smooth</button>
-          <button type="button" role="radio" aria-checked="false" data-paper="graph">Graph</button>
-          <button type="button" role="radio" aria-checked="false" data-paper="coldpress">Cold-press</button>
-        </div>
-        <p class="scrawl try-note" aria-hidden="true"><svg viewBox="0 0 60 40"><path d="M56 30C44 30 24 26 12 10m-1 10-1-10 9-2"/></svg>try me</p>
-      </div>
-      <figure class="paper-sheet">
-        <img src="/carnet/swatches/paper-smooth-pencil.webp" alt="" width="598" height="178">
-        <figcaption aria-live="polite"></figcaption>
-      </figure>
+      <p class="eyebrow">Selection and guides</p>
+      <h2 id="cut-title">Cut it up, line it up</h2>
+      <p>No layers, but not helpless either. The scissors lift any marks off the page to move, copy, repeat and tear, and the ruler and stencils give the Pencil an edge to run along.</p>
     </div>
 
-    <div class="switched">
-      <h3>Change your mind later</h3>
-      <p>The paper isn't baked in. Switch it under a finished drawing, or export with no paper at all as a transparent PNG.</p>
-      <ul class="pinned">
-        <li><img src="/carnet/swatches/switch-flat.webp" alt="Pencil, ink, marker and paint strokes on flat white paper" width="600" height="229" loading="lazy"><span>drawn on flat white</span></li>
-        <li><img src="/carnet/swatches/switch-graph.webp" alt="The same strokes, with the paper switched to graph paper" width="600" height="229" loading="lazy"><span>switched to graph</span></li>
-        <li><img src="/carnet/swatches/switch-coldpress.webp" alt="The same strokes, with the paper switched to cold-press watercolor" width="600" height="229" loading="lazy"><span>switched to cold-press</span></li>
-        <li><img src="/carnet/swatches/switch-png.webp" alt="The same strokes exported as a transparent PNG, shown over a checkerboard" width="600" height="229" loading="lazy"><span>exported as a transparent PNG</span></li>
-      </ul>
+    <div class="demo-row">
+      <div class="demo-text">
+        <img class="tool" src="/carnet/tools/cut.png" alt="" width="558" height="92">
+        <h3>Scissors</h3>
+        <p>Draw round any marks with the Pencil or a finger and they lift off the page, to move, turn and scale. Drag a corner's repeat handle out and copies follow in a grid.</p>
+        <div class="modes" role="radiogroup" aria-label="What the scissors do">
+          <button type="button" role="radio" aria-checked="true" data-cut="cut">Cut out</button>
+          <button type="button" role="radio" aria-checked="false" data-cut="repeat">Repeat</button>
+          <button type="button" role="radio" aria-checked="false" data-cut="skew">Skew</button>
+          <button type="button" role="radio" aria-checked="false" data-cut="distort">Distort</button>
+          <button type="button" role="radio" aria-checked="false" data-cut="shuffle">Turn and tint</button>
+        </div>
+        <p class="demo-caption" aria-live="polite"></p>
+      </div>
+      <figure class="stage cut-demo" data-cut="cut">
+        <svg viewBox="0 0 640 380" role="img" aria-label="A cut-out piece of blue and yellow paint, and the copies the scissors can make of it">
+          <defs>
+            <filter id="tint-1"><feColorMatrix type="hueRotate" values="150"/></filter>
+            <filter id="tint-2"><feColorMatrix type="hueRotate" values="-70"/></filter>
+            <filter id="tint-3"><feColorMatrix type="hueRotate" values="95"/></filter>
+          </defs>
+          <rect width="640" height="380" class="stage-paper"/>
+          <path class="grid-edge" d=""/>
+          <g class="copies"></g>
+          <path class="lasso-shade" d="M244 168C236 126 270 110 320 112S412 118 414 160 400 246 330 250 250 232 244 198Z"/>
+          <path class="lasso" d="M244 168C236 126 270 110 320 112S412 118 414 160 400 246 330 250 250 232 244 198Z"/>
+        </svg>
+      </figure>
+    </div>
+    <ul class="extras">
+      <li><strong>Tear</strong> Rip the piece's edge with the Pencil, the tear as wide as you press.</li>
+      <li><strong>Hue and tint</strong> Shift a piece's color before you put it down.</li>
+      <li><strong>Crop</strong> Drag a side in to trim it, or out to give the copies room.</li>
+      <li><strong>Trace it</strong> Create Guide holds a piece over the page, see-through, to draw over.</li>
+    </ul>
+
+    <div class="demo-row flip">
+      <div class="demo-text">
+        <img class="tool" src="/carnet/tools/ruler.png" alt="" width="617" height="96">
+        <h3>Ruler and stencils</h3>
+        <p>A ruler, a circle stencil, a square stencil and a curve, one at a time. Two fingers move and turn them, holding at every 45°, and they're never saved with the drawing: only your strokes are.</p>
+        <div class="modes" role="radiogroup" aria-label="Which guide">
+          <button type="button" role="radio" aria-checked="true" data-guide="ruler">Ruler</button>
+          <button type="button" role="radio" aria-checked="false" data-guide="circle">Circle</button>
+          <button type="button" role="radio" aria-checked="false" data-guide="square">Square</button>
+          <button type="button" role="radio" aria-checked="false" data-guide="curve">Curve</button>
+        </div>
+        <p class="demo-caption" aria-live="polite"></p>
+      </div>
+      <figure class="stage guide-demo" data-guide="ruler">
+        <svg viewBox="0 0 640 380" role="img" aria-label="A guide in pale blue, with a wobbly hand-drawn line and the clean stroke the guide makes of it">
+          <rect width="640" height="380" class="stage-paper"/>
+          <g class="guide-art"></g>
+        </svg>
+        <figcaption><span class="key hand"></span>where your hand went <span class="key ink"></span>what lands on the page</figcaption>
+      </figure>
     </div>
   </div>
 </section>
