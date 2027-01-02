@@ -378,7 +378,7 @@
           else if (t < 1.7) { const k = ease((t - 1.15) / 0.5); const K = knobAt("ahead", 1); setFinger(P[0] + (K0[0] - P[0]) * k, P[1] + (K0[1] - P[1]) * k, 1, 0); }
           else if (t < 3.0) {
             const k = ease((t - 1.7) / 1.3);
-            turn("ahead", 1, a0 + 0.75 * k, l0 * (1 + 0.9 * k));
+            turn("ahead", 1, a0 - 0.95 * k, l0 * (1 + 0.45 * k));
             redraw();
             const K = knobAt("ahead", 1);
             setFinger(K[0], K[1], 1, 0);
