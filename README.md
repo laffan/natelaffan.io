@@ -34,6 +34,8 @@ The Carnet page is `src/carnet/index.njk`, at `natelaffan.io/carnet/`. It uses t
 
 - **Feature clips:** the list of features beside the video is in `src/carnet/index.njk`; each button names its clip with `data-clip`. Save the clips as `src/carnet/videos/<clip>.mp4` and their first frames as `src/carnet/posters/<clip>.jpg` (for example `videos/mixable-ink.mp4` and `posters/mixable-ink.jpg`). A feature without its clip shows "Clip to come".
 - **Notebook spreads:** put the notebook's spreads in `src/carnet/notebook/`, one picture to a spread with both pages side by side, as Carnet exports an open notebook page. Name them so they sort in reading order: `01.jpg`, `02.jpg`, `03.jpg` and so on (JPEG, PNG or WebP, all one size). Open, the notebook looks as it does in Carnet: rounded corners, the fold, and the cover's leather round the spread, drawn with Carnet's own recipe. The first spread sets its shape and which of Carnet's covers it wears. Until there are spreads, it shows blank dot paper.
+- **Tools and swatches:** the tool pictures in `src/carnet/tools/` are the app's own sidebar art (`Carnet/Assets.xcassets/Tools` in the carnet repo), with the tips tinted in the icon's paints. The swatches in `src/carnet/swatches/` are crops of the engine's test renders in the carnet repo's `docs/harness/`, including the paper demo's twelve strokes. `python3 tools/carnet-page-art.py /path/to/carnet` makes both again from a clone of the carnet repo.
+- **The sketchbook mess:** the page's paper, tape, torn edges, splats and handwritten notes are in `src/carnet/sketchbook.css`. The splats, the torn edge and the heading swipe are SVG shapes in `src/carnet/mess/`, made by `tools/carnet-page-mess.py`; run it again for new ones.
 
 ## The Floodfill page
 

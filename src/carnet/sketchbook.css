@@ -1,0 +1,344 @@
+/* Carnet: the messy sketchbook. Paper with a little grain, dot paper on the
+   grey bands, torn edges between bands, tape, paint splats and notes in the
+   margin in a handwriting face (Caveat). The shapes (splats, the torn edge,
+   the heading swipe) are SVGs in ./mess/, used as masks so their colour
+   comes from here. */
+:root {
+  --band: #f7f2e7;
+  --band-alt: #efe8d9;
+  --ink: #23201c;
+  --text: #4d4740;
+  --muted: #8b8377;
+  --rule: #d9cfbd;
+  --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+  --pencil: #5b5750;
+  --tape: rgba(236, 224, 176, 0.78);
+  --tape-edge: rgba(150, 130, 80, 0.18);
+  --swipe: rgba(240, 185, 30, 0.55);
+  --dot: rgba(90, 80, 60, 0.22);
+  --splat-yellow: #f0b91e;
+  --splat-magenta: #c42a72;
+  --splat-blue: #2f55c4;
+  --splat-violet: #6a3aa6;
+  --splat-blend: multiply;
+  --card: #fffdf8;
+  --card-rule: rgba(80, 120, 190, 0.2);
+  --card-margin: rgba(210, 60, 60, 0.35);
+  --scrap-shadow: 0 1px 2px rgba(60, 45, 20, 0.12), 0 12px 24px -10px rgba(60, 45, 20, 0.35);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .27 0 0 0 0 .18 .5 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html, body { overflow-x: hidden; }
+@supports (overflow-x: clip) { html, body { overflow-x: clip; } }
+body, .band { background-image: var(--grain); }
+.band.alt {
+  background-image: var(--grain), radial-gradient(circle, var(--dot) 1.1px, transparent 1.7px);
+  background-size: 200px 200px, 24px 24px;
+}
+
+/* Torn edges: each band's top is its own paper, torn. */
+.band { position: relative; }
+.band::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -15px;
+  height: 16px;
+  background: var(--band);
+  -webkit-mask: url(/carnet/mess/torn.svg) 0 0 / 400px 16px repeat-x;
+  mask: url(/carnet/mess/torn.svg) 0 0 / 400px 16px repeat-x;
+  pointer-events: none;
+}
+.band.alt::before { background: var(--band-alt); }
+.band:nth-of-type(3n)::before { -webkit-mask-position: 137px 0; mask-position: 137px 0; }
+.band:nth-of-type(3n+1)::before { -webkit-mask-position: 281px 0; mask-position: 281px 0; }
+.tour + .band { box-shadow: none; }
+.tour + .band::before { filter: drop-shadow(0 -6px 6px rgba(0, 0, 0, 0.12)); }
+
+/* Headings: a little crooked, with a marker swipe under them. */
+.band h2 {
+  position: relative;
+  display: table;
+  isolation: isolate;
+  transform: rotate(-0.8deg);
+  transform-origin: left center;
+}
+.band:nth-of-type(even) h2 { transform: rotate(0.6deg); }
+.band h2::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.25em;
+  right: -0.35em;
+  bottom: 0.02em;
+  height: 0.52em;
+  background: var(--swipe);
+  -webkit-mask: url(/carnet/mess/swipe.svg) 0 0 / 100% 100% no-repeat;
+  mask: url(/carnet/mess/swipe.svg) 0 0 / 100% 100% no-repeat;
+}
+.band:nth-of-type(3n) h2::after { --swipe: rgba(196, 42, 114, 0.28); }
+.band:nth-of-type(3n+1) h2::after { --swipe: rgba(47, 85, 196, 0.22); }
+
+/* Eyebrows become notes in the margin. */
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 4px -2px;
+  font: 700 29px/1.1 var(--hand);
+  letter-spacing: 0;
+  text-transform: none;
+  transform: rotate(-2.5deg);
+  transform-origin: left bottom;
+}
+.scrawl {
+  margin: 0;
+  color: var(--pencil);
+  font: 600 25px/1 var(--hand);
+  pointer-events: none;
+}
+.scrawl svg { width: 52px; height: 36px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+
+/* Paint splats ----------------------------------------------------------- */
+.splat {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  width: 180px;
+  height: 180px;
+  background: var(--c);
+  opacity: 0.9;
+  mix-blend-mode: var(--splat-blend);
+  -webkit-mask: var(--m) center / contain no-repeat;
+  mask: var(--m) center / contain no-repeat;
+  pointer-events: none;
+}
+.splat-1 { --m: url(/carnet/mess/splat-1.svg); }
+.splat-2 { --m: url(/carnet/mess/splat-2.svg); }
+.splat-3 { --m: url(/carnet/mess/splat-3.svg); }
+.hero { position: relative; }
+.hero > :not(.splat) { position: relative; z-index: 1; }
+.hero .splat-1 { --c: var(--splat-magenta); top: 60px; left: calc(50% - 330px); width: 210px; height: 210px; transform: rotate(20deg); opacity: 0.55; }
+.hero .splat-2 { --c: var(--splat-yellow); top: 150px; left: calc(50% + 150px); width: 240px; height: 240px; transform: rotate(-35deg); opacity: 0.7; }
+.hero .splat-3 { --c: var(--splat-blue); top: 380px; left: calc(50% - 250px); width: 90px; height: 90px; opacity: 0.55; }
+.tools-band .splat-2 { --c: var(--splat-violet); top: 30px; right: -40px; width: 200px; height: 200px; transform: rotate(80deg); opacity: 0.35; }
+
+/* Tape: a strip across the top of a scrap, with torn ends. */
+.swatch, .paper-sheet, .pinned li, .notes li, .feature-player { position: relative; }
+.swatch::before, .paper-sheet::before, .paper-sheet::after, .pinned li::before, .notes li::before, .feature-player::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -12px;
+  left: 50%;
+  width: 92px;
+  height: 24px;
+  margin-left: -46px;
+  background: var(--tape);
+  box-shadow: inset 0 0 0 1px var(--tape-edge);
+  clip-path: polygon(0 8%, 6% 0, 10% 12%, 16% 2%, 22% 8%, 100% 0, 96% 20%, 100% 38%, 95% 58%, 100% 80%, 97% 100%, 0 100%, 4% 80%, 0 60%, 5% 42%, 1% 22%);
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+
+/* Tools ------------------------------------------------------------------ */
+.intro { max-width: var(--column); }
+.tools {
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.band .tools li {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 330px;
+  gap: 40px;
+  align-items: center;
+  margin: 0;
+  padding: 26px 0 30px;
+  border-bottom: 1.5px dashed var(--rule);
+}
+.band .tools li:last-child { border-bottom: 0; }
+.band .tools li::before { content: none; }
+.band .tools li:not(:has(.swatch)) .tool-text { grid-column: 2 / 4; }
+.tool {
+  justify-self: end;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 70px;
+  filter: drop-shadow(0 6px 6px rgba(60, 45, 20, 0.22));
+  transform: rotate(var(--r, -2deg));
+}
+.tools li:nth-child(2) .tool { --r: 3deg; }
+.tools li:nth-child(3) .tool { --r: -4deg; }
+.tools li:nth-child(4) .tool { --r: 1.5deg; }
+.tools li:nth-child(5) .tool { --r: -8deg; max-height: 92px; }
+.tools li:nth-child(6) .tool { --r: 10deg; max-height: 96px; }
+.tools li:nth-child(7) .tool { --r: -3deg; }
+.band .tool-text h3 { margin: 0 0 6px; font-size: 19px; }
+.tool-text p { margin: 0; font-size: 16.5px; line-height: 1.55; }
+.swatch { margin: 0; transform: rotate(var(--r, 1.5deg)); }
+.tools li:nth-child(even) .swatch { --r: -2deg; }
+.tools li:nth-child(3) .swatch { --r: 2.5deg; }
+.swatch img { display: block; width: 100%; height: auto; box-shadow: var(--scrap-shadow); }
+.swatch figcaption, .pinned span, .paper-sheet figcaption {
+  margin-top: 8px;
+  color: var(--pencil);
+  font: 600 21px/1.1 var(--hand);
+  text-align: center;
+}
+.tools-more { max-width: var(--column); margin-top: 20px; font-size: 16.5px; }
+code { background: rgba(60, 45, 20, 0.08); }
+
+/* Segmented buttons ------------------------------------------------------ */
+.modes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(60, 45, 20, 0.07);
+}
+.modes button {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--text);
+  font: 500 15px/1.2 var(--sans);
+  cursor: pointer;
+}
+.modes button:hover { color: var(--ink); }
+.modes button[aria-checked="true"] { background: var(--ink); color: var(--band); }
+.modes button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Paper demo ------------------------------------------------------------- */
+.paper-demo { max-width: 900px; margin-top: 44px; }
+.paper-controls { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.try-note { position: absolute; right: 0; top: 14px; transform: rotate(-4deg); }
+.paper-sheet { margin: 40px 0 0; }
+.paper-sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 598 / 178;
+  box-shadow: var(--scrap-shadow);
+  transform: rotate(-0.6deg);
+}
+.paper-sheet::before { left: 14%; }
+.paper-sheet::after { left: auto; right: 6%; transform: rotate(4deg); }
+.paper-sheet figcaption { text-align: left; margin-left: 8px; }
+
+.switched { margin-top: 64px; max-width: 900px; }
+.band .switched h3 { margin: 0 0 6px; font-size: 21px; }
+.switched p { max-width: var(--column); font-size: 16.5px; }
+.pinned {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 32px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.band .pinned li { margin: 0; padding: 0; transform: rotate(var(--r, -1.2deg)); }
+.band .pinned li:nth-child(2) { --r: 1.6deg; }
+.band .pinned li:nth-child(3) { --r: 0.8deg; }
+.band .pinned li:nth-child(4) { --r: -1.8deg; }
+.pinned img { display: block; width: 100%; height: auto; box-shadow: var(--scrap-shadow); }
+.pinned span { display: block; }
+.pinned li:nth-child(odd)::before { left: 22%; }
+.pinned li:nth-child(even)::before { left: 76%; transform: rotate(5deg); }
+
+/* The feature player, taped down ---------------------------------------- */
+.feature-player .frame { transform: rotate(0.5deg); box-shadow: var(--scrap-shadow); border-radius: 4px; }
+.feature-player::before { top: -10px; left: 30%; }
+.feature-player figcaption { font-size: 16px; }
+
+/* "And that's not all": index cards ------------------------------------- */
+.band ul.notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 26px;
+  margin-top: 40px;
+}
+.band .notes li {
+  margin: 0;
+  padding: 22px 20px 20px 46px;
+  background:
+    linear-gradient(90deg, transparent 32px, var(--card-margin) 32px 33.5px, transparent 33.5px),
+    repeating-linear-gradient(transparent 0 27px, var(--card-rule) 27px 28px) 0 21px / 100% calc(100% - 21px) no-repeat,
+    var(--card);
+  box-shadow: var(--scrap-shadow);
+  font-size: 16px;
+  line-height: 28px;
+  transform: rotate(var(--r, -1deg));
+}
+.band .notes li:nth-child(2) { --r: 1.2deg; }
+.band .notes li:nth-child(3) { --r: 0.5deg; }
+.band .notes li:nth-child(4) { --r: -1.6deg; }
+.band .notes li:nth-child(5) { --r: -0.4deg; }
+.band .notes li:nth-child(6) { --r: 1.5deg; }
+.band .notes li::before { left: 50%; width: 70px; margin-left: -35px; }
+.band .notes li:nth-child(even)::before { transform: rotate(4deg); }
+.notes strong { display: block; color: var(--ink); font: 700 26px/28px var(--hand); }
+
+/* The tour: a note to tap the dots -------------------------------------- */
+.tour-note { position: absolute; z-index: 1; right: 2%; top: -40px; transform: rotate(3deg); }
+.tour-note svg { transform: scaleX(-1) rotate(-8deg); margin-left: 4px; }
+
+/* Narrow screens --------------------------------------------------------- */
+@media (max-width: 900px) {
+  .band .tools li { grid-template-columns: 200px minmax(0, 1fr); gap: 14px 24px; }
+  .band .tools li:not(:has(.swatch)) .tool-text { grid-column: auto; }
+  .swatch { grid-column: 2; max-width: 420px; margin-top: 8px; }
+  .hero .splat-1 { left: calc(50% - 240px); }
+  .hero .splat-2 { left: calc(50% + 90px); }
+}
+@media (max-width: 600px) {
+  .eyebrow { font-size: 25px; }
+  .band .tools li { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 22px 0 26px; }
+  .tool { justify-self: start; max-height: 48px; max-width: 84%; }
+  .tools li:nth-child(5) .tool, .tools li:nth-child(6) .tool { max-height: 70px; }
+  .swatch { grid-column: auto; max-width: none; width: 92%; justify-self: center; margin-top: 10px; }
+  .modes { display: flex; }
+  .modes button { flex: 1 1 auto; padding: 7px 10px; font-size: 14px; }
+  .try-note { display: none; }
+  .paper-sheet { margin-top: 30px; }
+  .pinned { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .band ul.notes { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .tour-note { top: -34px; font-size: 21px; }
+  .hero .splat-1 { top: 40px; left: calc(50% - 190px); width: 160px; height: 160px; }
+  .hero .splat-2 { top: 120px; left: calc(50% + 40px); width: 180px; height: 180px; }
+  .hero .splat-3 { top: 330px; left: calc(50% - 170px); width: 64px; height: 64px; }
+  .tools-band .splat-2 { width: 130px; height: 130px; right: -50px; }
+}
+
+/* Dark mode: the same sketchbook on black paper. The splats glow instead of
+   staining, and the tape is darker. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --band: #171614;
+    --band-alt: #1e1d1a;
+    --ink: #ecebe7;
+    --text: #b8b5ae;
+    --muted: #8f8b84;
+    --rule: #3a3833;
+    --pencil: #a9a49a;
+    --tape: rgba(120, 110, 80, 0.55);
+    --tape-edge: rgba(255, 240, 200, 0.08);
+    --swipe: rgba(240, 185, 30, 0.32);
+    --dot: rgba(255, 245, 225, 0.13);
+    --splat-blend: screen;
+    --card: #242320;
+    --card-rule: rgba(120, 160, 230, 0.16);
+    --card-margin: rgba(230, 90, 90, 0.35);
+    --scrap-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 26px -10px rgba(0, 0, 0, 0.7);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 .3 0 0 0 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .band:nth-of-type(3n) h2::after { --swipe: rgba(224, 96, 157, 0.3); }
+  .band:nth-of-type(3n+1) h2::after { --swipe: rgba(90, 130, 240, 0.3); }
+  .modes { background: rgba(255, 255, 255, 0.07); }
+  .modes button[aria-checked="true"] { color: #171614; }
+  code { background: rgba(255, 255, 255, 0.08); }
+  .tool { filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.55)); }
+  .hero .splat { opacity: 0.4; }
+}
