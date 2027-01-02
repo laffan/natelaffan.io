@@ -179,7 +179,8 @@
         ink.setAttribute("d", "M" + line.join("L"));
         dots.textContent = "";
         pts.forEach((p, i) => {
-          const dot = el("circle", { class: "guide-point" + (touched ? "" : " pulse"), cx: p[0], cy: p[1], r: 9, "data-i": i }, dots);
+          const dot = el("circle", { class: "guide-point" + (touched ? "" : " pulse"), cx: p[0], cy: p[1], r: 9, "data-i": i,
+            role: "button", tabindex: 0, "aria-label": `Curve point ${i + 1} of ${pts.length}: drag, or use the arrow keys, to move it` }, dots);
           dot.style.animationDelay = `${i * 0.18}s`;
         });
       };
@@ -232,6 +233,18 @@
         redraw();
       });
       band.addEventListener("dblclick", (e) => e.preventDefault());
+      dots.addEventListener("keydown", (e) => {
+        const i = +e.target.dataset.i;
+        const d = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key];
+        if (Number.isNaN(i) || !d) return;
+        e.preventDefault();
+        pts[i] = [Math.min(Math.max(pts[i][0] + d[0], 24), 616), Math.min(Math.max(pts[i][1] + d[1], 24), 356)];
+        touched = true;
+        ink.style.transition = "none";
+        ink.style.strokeDasharray = "none";
+        redraw();
+        dots.querySelector(`[data-i="${i}"]`).focus();
+      });
     }
 
     const show = (kind) => {

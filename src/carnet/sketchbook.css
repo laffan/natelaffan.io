@@ -344,6 +344,8 @@ code { background: rgba(60, 45, 20, 0.08); }
 .guide-band-edge { fill: none; stroke: #2973d9; stroke-width: 43; stroke-linecap: round; }
 .guide-point { fill: #fff; stroke: #2973d9; stroke-width: 2.5; cursor: grab; touch-action: none; }
 .guide-point:active { cursor: grabbing; fill: #2973d9; }
+.guide-point:focus { outline: none; }
+.guide-point:focus-visible { fill: #2973d9; stroke: var(--accent); }
 .guide-point.pulse { animation: point-pulse 2.2s ease-out infinite; }
 @keyframes point-pulse {
   0% { stroke-width: 2.5; stroke-opacity: 1; }
