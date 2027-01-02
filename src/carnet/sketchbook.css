@@ -214,7 +214,7 @@ code { background: rgba(60, 45, 20, 0.08); }
 /* Paper demo ------------------------------------------------------------- */
 .paper-demo { max-width: 900px; margin-top: 44px; }
 .paper-controls { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.try-note { position: absolute; right: 0; top: 14px; transform: rotate(-4deg); }
+.try-note { position: absolute; left: 352px; top: 50px; transform: rotate(-4deg); }
 .paper-sheet { margin: 40px 0 0; }
 .paper-sheet img {
   display: block;
@@ -265,7 +265,7 @@ code { background: rgba(60, 45, 20, 0.08); }
   padding: 22px 20px 20px 46px;
   background:
     linear-gradient(90deg, transparent 32px, var(--card-margin) 32px 33.5px, transparent 33.5px),
-    repeating-linear-gradient(transparent 0 27px, var(--card-rule) 27px 28px) 0 21px / 100% calc(100% - 21px) no-repeat,
+    repeating-linear-gradient(transparent 0 27px, var(--card-rule) 27px 28px) 0 26px / 100% calc(100% - 26px) no-repeat,
     var(--card);
   box-shadow: var(--scrap-shadow);
   font-size: 16px;
@@ -342,3 +342,9 @@ code { background: rgba(60, 45, 20, 0.08); }
   .tool { filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.55)); }
   .hero .splat { opacity: 0.4; }
 }
+
+/* The notebook band: its headings stay centred, and its torn edge shows
+   (notebook.css hides its overflow for the turning pages). */
+.notebook-band { overflow: visible; overflow-x: clip; }
+.notebook-band .eyebrow, .notebook-band h2 { display: table; margin-left: auto; margin-right: auto; transform-origin: center; }
+.notebook-band .eyebrow { margin-bottom: 4px; }
