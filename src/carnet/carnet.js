@@ -63,9 +63,9 @@
       let x = X0 + c * SX, y = Y0 + r * SY, rot = 0, s = 1;
       if (mode === "cut") {
         const on = r === 1 && c === 1;
-        return { x: 320, y: 180, rot: 0, s: 1, show: on, dot: false };
+        return { x: 328, y: 180, rot: 0, s: 1.55, show: on, dot: false };
       }
-      if (mode === "skew") { x += (r - 1) * 52 - 24; y += (c - 1.5) * -14; }
+      if (mode === "skew") { x += (r - 1) * 40; y += (c - 1.5) * -12; }
       if (mode === "distort") {
         x += Math.sin((r + 0.4) * 1.9) * 26 * (c === 0 || c === COLS - 1 ? 0.3 : 1);
         y += Math.sin((c + 0.6) * 1.5) * 20 * (r === 0 || r === ROWS - 1 ? 0.4 : 1);
@@ -91,10 +91,11 @@
       else {
         const at = (r, c) => corners[r * COLS + c];
         const ring = [];
-        for (let c = 0; c < COLS; c++) ring.push([at(0, c).x, at(0, c).y - H / 2 - 6]);
-        for (let r = 0; r < ROWS; r++) ring.push([at(r, COLS - 1).x + W / 2 + 6, at(r, COLS - 1).y]);
-        for (let c = COLS - 1; c >= 0; c--) ring.push([at(ROWS - 1, c).x, at(ROWS - 1, c).y + H / 2 + 6]);
-        for (let r = ROWS - 1; r >= 0; r--) ring.push([at(r, 0).x - W / 2 - 6, at(r, 0).y]);
+        const l = (p) => p.x - W / 2 - 6, rr = (p) => p.x + W / 2 + 6, t = (p) => p.y - H / 2 - 6, bt = (p) => p.y + H / 2 + 6;
+        for (let c = 0; c < COLS; c++) { const p = at(0, c); ring.push([l(p), t(p)], [rr(p), t(p)]); }
+        for (let r = 0; r < ROWS; r++) { const p = at(r, COLS - 1); ring.push([rr(p), t(p)], [rr(p), bt(p)]); }
+        for (let c = COLS - 1; c >= 0; c--) { const p = at(ROWS - 1, c); ring.push([rr(p), bt(p)], [l(p), bt(p)]); }
+        for (let r = ROWS - 1; r >= 0; r--) { const p = at(r, 0); ring.push([l(p), bt(p)], [l(p), t(p)]); }
         edge.setAttribute("d", "M" + ring.map((p) => p.map((n) => n.toFixed(1)).join(" ")).join("L") + "Z");
       }
     };
@@ -170,10 +171,21 @@
       } else {
         const c = "M70 250C150 110 250 100 330 190S500 290 580 130";
         el("path", { class: "guide-band-edge", d: c }, art);
-        el("path", { class: "guide-band", d: c }, art);
-        for (const [x, y] of [[70, 250], [214, 132], [330, 190], [470, 258], [580, 130]]) el("circle", { class: "guide-point", cx: x, cy: y, r: 7 }, art);
-        el("path", { class: "hand-line", d: wobble([[66, 222], [120, 160], [180, 118], [250, 108], [310, 140], [360, 186], [420, 224], [480, 232], [530, 196], [566, 132]], 9, 11) }, art);
-        inks.push(el("path", { class: "ink-line", d: "M51 238C131 98 251 80 331 170S500 268 561 118" }, art));
+        const band = el("path", { class: "guide-band", d: c }, art);
+        // The ink runs along the band's upper edge: the centre line moved
+        // out along its normal by half the band's width.
+        const len = band.getTotalLength(), edge = [], hand = [];
+        for (let i = 0; i <= 80; i++) {
+          const t = (i / 80) * len;
+          const p = band.getPointAtLength(t), q = band.getPointAtLength(Math.min(t + 1, len)), o = band.getPointAtLength(Math.max(t - 1, 0));
+          const dx = q.x - o.x, dy = q.y - o.y, n = Math.hypot(dx, dy) || 1;
+          const nx = dy / n, ny = -dx / n;
+          edge.push([p.x + nx * 21.5, p.y + ny * 21.5]);
+          if (i % 8 === 0) hand.push([p.x + nx * (30 + Math.sin(i) * 9), p.y + ny * (30 + Math.sin(i) * 9)]);
+        }
+        for (const f of [0, 0.27, 0.5, 0.76, 1]) { const p = band.getPointAtLength(f * len); el("circle", { class: "guide-point", cx: p.x, cy: p.y, r: 7 }, art); }
+        el("path", { class: "hand-line", d: wobble(hand, 4, 11) }, art);
+        inks.push(el("path", { class: "ink-line", d: "M" + edge.map((p) => p.map((n) => n.toFixed(1)).join(" ")).join("L") }, art));
       }
       inks.forEach(draw);
     };

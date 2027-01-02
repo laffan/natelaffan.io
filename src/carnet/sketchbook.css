@@ -306,6 +306,7 @@ code { background: rgba(60, 45, 20, 0.08); }
   margin-top: 60px;
 }
 .demo-row.flip .demo-text { order: 2; }
+.demo-row.flip { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
 .demo-text .tool { display: block; justify-self: start; max-height: 40px; margin: 0 0 18px; --r: -3deg; }
 .demo-row.flip .demo-text .tool { --r: 2deg; max-height: 44px; }
 .band .demo-text h3 { margin: 0 0 8px; font-size: 21px; }
