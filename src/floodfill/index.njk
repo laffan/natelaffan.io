@@ -1,0 +1,200 @@
+---
+permalink: /floodfill/
+eleventyExcludeFromCollections: true
+# The four color groups in the separations demo, in print order (screen 1
+# prints first). Their shapes are the <g id="ff-g1"> ... <g id="ff-g4"> below.
+screens:
+  - { n: 1, name: "Teal", color: "var(--teal)" }
+  - { n: 2, name: "Yellow", color: "var(--yellow)" }
+  - { n: 3, name: "Pink", color: "var(--pink)" }
+  - { n: 4, name: "Blue", color: "var(--blue)" }
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Floodfill</title>
+  <meta name="description" content="Floodfill is an iPad app for drawing screen prints: up to five color groups, one per screen, drawn in black ink and exported as a film for each screen.">
+  <link rel="icon" href="/floodfill/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/app-page/app-page.css">
+  <link rel="stylesheet" href="/floodfill/style.css?v=1">
+  <script src="/floodfill/floodfill.js?v=1" defer></script>
+  <script src="/assets/dev/static-tweaker.js" defer></script><!-- dev only: runs on *.vercel.app and localhost, see README -->
+</head>
+<body>
+
+<!-- A press sheet's color bar: one patch per ink, a registration mark at each end. -->
+<div class="colorbar" aria-hidden="true">
+  <svg class="reg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 0v24M0 12h24"/></svg>
+  <span style="background: var(--teal)"></span><span style="background: var(--yellow)"></span><span style="background: var(--pink)"></span><span style="background: var(--blue)"></span><span style="background: var(--orange)"></span><span class="ink"></span>
+  <svg class="reg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 0v24M0 12h24"/></svg>
+</div>
+
+<a class="back" href="/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>Back to Apps</a>
+<header class="hero">
+  <img class="app-icon" src="/floodfill/icon.png" alt="The Floodfill icon: a wooden squeegee pulling a rainbow of ink across a screen printed with flat shapes" width="256" height="256">
+  <h1 class="ff-title" data-text="Floodfill">Floodfill</h1>
+  <p class="tagline">An iPad app for drawing screen prints.</p>
+  <p class="meta"><span>iPadOS 17 or later</span><span>Apple Pencil</span><span>Up to five screens</span></p>
+</header>
+
+<!-- Shapes shared by the print and the films in the separations demo. -->
+<svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <g id="ff-g1"><rect x="36" y="206" width="228" height="158"/></g>
+    <g id="ff-g2"><circle cx="150" cy="176" r="104"/></g>
+    <g id="ff-g3"><circle cx="228" cy="92" r="52"/><circle cx="58" cy="330" r="14"/></g>
+    <g id="ff-g4"><path d="M20 300 70 268 120 300 170 268 220 300 280 262V294L220 332 170 300 120 332 70 300 20 332Z"/><circle cx="72" cy="72" r="20"/></g>
+{%- for s in screens %}
+    <mask id="ff-sub-{{ s.n }}" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="400">
+      <use href="#ff-g{{ s.n }}" style="fill: #fff"/>
+      {%- for t in screens %}{% if t.n > s.n %}<use href="#ff-g{{ t.n }}" style="fill: #000"/>{% endif %}{% endfor %}
+    </mask>
+{%- endfor %}
+  </defs>
+</svg>
+
+<section class="band seps-band" aria-labelledby="seps-title">
+  <div class="column wide">
+    <div class="intro">
+      <p class="eyebrow">One color per screen</p>
+      <h2 id="seps-title">Draw in black. Print in color.</h2>
+      <p>A Floodfill project has up to five color groups, one for each screen. Every mark is drawn in black ink, and the group it sits in gives it its color. When the design is done, Floodfill exports a film for each screen, ready for the print shop.</p>
+    </div>
+
+    <div class="seps" data-mode="subtractive">
+      <figure class="print">
+        <div class="sheet">
+          <svg class="print-art" viewBox="0 0 300 400" role="img" aria-label="A four-color poster: a teal block, a yellow sun, pink dots and a blue zigzag">
+            <rect width="300" height="400" class="paper"/>
+            {%- for s in screens %}
+            <use href="#ff-g{{ s.n }}" data-screen="{{ s.n }}" style="fill: {{ s.color }}"/>
+            {%- endfor %}
+          </svg>
+        </div>
+        <figcaption>The print</figcaption>
+      </figure>
+
+      <div class="films-side">
+        <div class="modes" role="radiogroup" aria-label="How the films are made">
+          <button type="button" role="radio" aria-checked="true" data-mode="subtractive">Subtractive</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="additive">Additive</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="unchanged">Unchanged</button>
+        </div>
+        <p class="mode-caption" aria-live="polite">
+          <span data-mode="subtractive">The default. Each film has the colors above it cut out, so every color prints on bare paper and none overprints another.</span>
+          <span data-mode="additive">Each film holds its own color and every color above it, so each screen prints over the ones before and the upper colors cover the lower.</span>
+          <span data-mode="unchanged">Each film is its own marks, as drawn, overprints and all.</span>
+        </p>
+        <ol class="films" aria-label="Films, in print order">
+          {%- for s in screens %}
+          <li>
+            <button type="button" class="film" data-screen="{{ s.n }}" aria-label="Film {{ s.n }}, {{ s.name }}: show this screen on the print">
+              <svg viewBox="0 0 300 400" aria-hidden="true">
+                <rect width="300" height="400" class="acetate"/>
+                <g data-mode="subtractive"><rect width="300" height="400" mask="url(#ff-sub-{{ s.n }})" class="opaque"/></g>
+                <g data-mode="additive">{% for t in screens %}{% if t.n >= s.n %}<use href="#ff-g{{ t.n }}" class="opaque"/>{% endif %}{% endfor %}</g>
+                <g data-mode="unchanged"><use href="#ff-g{{ s.n }}" class="opaque"/></g>
+              </svg>
+              <span class="film-label"><i style="background: {{ s.color }}"></i>{{ s.n }} Color {{ s.n }}.png</span>
+            </button>
+          </li>
+          {%- endfor %}
+        </ol>
+        <p class="films-hint">Films are numbered in print order, the bottom color first. Hover or tap one to see its screen on the print.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt tools-band" aria-labelledby="tools-title">
+  <div class="column wide">
+    <div class="intro">
+      <p class="eyebrow">Carnet's engine, printed flat</p>
+      <h2 id="tools-title">Wet ink. Flat color.</h2>
+      <p>Floodfill started as a fork of <a href="/carnet/">Carnet</a> and keeps its wet-media engine. Ink, pencil and paint still flow, pool and drag as they do there, but every mark prints as one flat, opaque ink. The brushes take on the color of the group you're drawing in.</p>
+    </div>
+    <ul class="tools">
+      <li><img src="/floodfill/tools/ink.png" alt="" width="540" height="52"><div><h3>Ink</h3><p>A full brush floods and pools, and a stroke through a wet pool drags the ink along with it. A dry brush drags and shows its hairs.</p></div></li>
+      <li><img src="/floodfill/tools/pencil.png" alt="" width="540" height="79"><div><h3>Pencil</h3><p>Graphite with less paper grain than Carnet's, for cleaner screens.</p></div></li>
+      <li><img src="/floodfill/tools/marker.png" alt="" width="425" height="72"><div><h3>Marker</h3><p>A poster marker's felt nib, square or chisel. A fresh one lays a solid line; an old one streaks and skips on the paper's tooth.</p></div></li>
+      <li><img src="/floodfill/tools/oil.png" alt="" width="540" height="45"><div><h3>Oil</h3><p>A flat brush, printed as one even ink with no highlights or shadows. A dry one breaks into its bristles' streaks.</p></div></li>
+      <li><img src="/floodfill/tools/stamp.png" alt="" width="219" height="125"><div><h3>Stamp</h3><p>Carnet's stamps, printed clean at full ink, from a quarter inch to 16 inches. Turn on Tap to print wherever you touch.</p></div></li>
+      <li><img src="/floodfill/tools/knife.png" alt="" width="558" height="92"><div><h3>Cut</h3><p>Lasso, rectangle, ellipse or polygon. Fill the outline with ink, flip it, invert it, or lift it onto a layer of its own.</p></div></li>
+    </ul>
+    <p class="tools-more">Brushes made for Procreate come in too, as <code>.brush</code> and <code>.brushset</code> files. A double tap on the Pencil turns any brush into an eraser of its own shape.</p>
+  </div>
+</section>
+
+<section class="band repeat-band" aria-labelledby="repeat-title">
+  <div class="column wide">
+    <div class="intro">
+      <p class="eyebrow">Pattern layers</p>
+      <h2 id="repeat-title">Draw one tile. Print the yardage.</h2>
+      <p>A pattern layer repeats its tile over the whole page. Draw in the tile or on any copy of it, and a stroke that runs off one edge carries on at the far edge, so the copies meet without a seam.</p>
+    </div>
+    <div class="repeat" data-repeat="grid">
+      <div class="modes" role="radiogroup" aria-label="How the tile repeats">
+        <button type="button" role="radio" aria-checked="true" data-repeat="grid">Grid</button>
+        <button type="button" role="radio" aria-checked="false" data-repeat="brick">Brick</button>
+        <button type="button" role="radio" aria-checked="false" data-repeat="half">Half Drop</button>
+        <button type="button" role="radio" aria-checked="false" data-repeat="mirror">Mirror</button>
+        <button type="button" role="radio" aria-checked="false" data-repeat="radial">Radial</button>
+      </div>
+      <div class="swatch">
+        <svg class="repeat-art" viewBox="0 0 600 360" role="img" aria-label="A leaf motif repeated across the page">
+          <defs>
+            <g id="ff-motif">
+              <path d="M12 66C16 38 36 16 66 12 64 42 42 64 12 66Z"/>
+              <path d="M10 70 38 42" class="stem"/>
+              <circle cx="62" cy="60" r="7"/>
+              <circle cx="22" cy="20" r="4"/>
+            </g>
+          </defs>
+          <rect width="600" height="360" class="paper"/>
+          <g class="copies"></g>
+          <rect class="tile-frame" width="80" height="80"/>
+        </svg>
+      </div>
+      <p class="repeat-caption" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt shop-band" aria-labelledby="shop-title">
+  <div class="column wide">
+    <div class="intro">
+      <p class="eyebrow">For the shop floor</p>
+      <h2 id="shop-title">And the rest of it</h2>
+    </div>
+    <ul class="cards">
+      <li style="--c: var(--teal)"><h3>Print sizes</h3><p>Half Letter up to 24 × 36, portrait or landscape, in inches or centimetres, at 300 dpi or any resolution you set.</p></li>
+      <li style="--c: var(--yellow)"><h3>Levels and threshold</h3><p>Push a scan or a soft brush to solid ink. A threshold gives a film with no greys at all.</p></li>
+      <li style="--c: var(--pink)"><h3>Planning layer</h3><p>Sketch over every color in photo blue. It shows on screen and never prints.</p></li>
+      <li style="--c: var(--blue)"><h3>Color versions</h3><p>Keep sets of ink colors, and hover over one to see the whole design in it before you mix a drop.</p></li>
+      <li style="--c: var(--orange)"><h3>Photoshop in and out</h3><p>Export a PSD with each color group as a folder named for its hex color. Bring one back, or set up your own, and those folders become the groups.</p></li>
+      <li style="--c: var(--teal)"><h3>Image and text layers</h3><p>Drop in a scan and its darkness becomes ink. Set type in your own fonts, and it stays sharp at any size.</p></li>
+      <li style="--c: var(--yellow)"><h3>Clipping layers</h3><p>Clip a layer to another's ink, so a pattern fills only the shape under it.</p></li>
+      <li style="--c: var(--pink)"><h3>Grids and references</h3><p>A grid, dot or isometric guide and pictures to trace, on screen only, never on a film.</p></li>
+      <li style="--c: var(--blue)"><h3>Night Mode</h3><p>Dim the screen down to one bright window, for late nights at the drawing table.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band status-band" aria-labelledby="status-title">
+  <div class="column">
+    <h2 id="status-title">Still on the press.</h2>
+    <p>Floodfill isn't out yet, so there's no beta to join for now. You can follow along <a href="https://github.com/laffan/floodfill">on GitHub</a>.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <a href="/">Apps</a><a href="https://github.com/laffan/floodfill">Source</a><a href="https://github.com/laffan/floodfill/issues">Contact</a>
+</footer>
+</body>
+</html>

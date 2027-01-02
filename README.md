@@ -35,6 +35,14 @@ The Carnet page is `src/carnet/index.njk`, at `natelaffan.io/carnet/`. It uses t
 - **Feature clips:** the list of features beside the video is in `src/carnet/index.njk`; each button names its clip with `data-clip`. Save the clips as `src/carnet/videos/<clip>.mp4` and their first frames as `src/carnet/posters/<clip>.jpg` (for example `videos/mixable-ink.mp4` and `posters/mixable-ink.jpg`). A feature without its clip shows "Clip to come".
 - **Notebook spreads:** put the notebook's spreads in `src/carnet/notebook/`, one picture to a spread with both pages side by side, as Carnet exports an open notebook page. Name them so they sort in reading order: `01.jpg`, `02.jpg`, `03.jpg` and so on (JPEG, PNG or WebP, all one size). Open, the notebook looks as it does in Carnet: rounded corners, the fold, and the cover's leather round the spread, drawn with Carnet's own recipe. The first spread sets its shape and which of Carnet's covers it wears. Until there are spreads, it shows blank dot paper.
 
+## The Floodfill page
+
+The Floodfill page is `src/floodfill/index.njk`, at `natelaffan.io/floodfill/`, on the same app-page styles, restyled for screen printers in `src/floodfill/style.css`.
+
+- **Separations demo:** the poster's four color groups are the `<g id="ff-g1">` … `<g id="ff-g4">` shapes near the top of the page, in print order; their names and colors are in the page's front matter (`screens`). The films for each export mode are drawn from the same shapes.
+- **Tool pictures:** `src/floodfill/tools/` holds the app's own tool art from the floodfill repo (`Floodfill/Assets.xcassets/Tools`), with the tips tinted in the page's inks.
+- **Repeats demo:** `src/floodfill/floodfill.js` draws the tile `#ff-motif` in each repeat.
+
 ## Propose content changes (Static Tweaker)
 
 On a preview (any `*.vercel.app` address) or at http://localhost:8080, every page has [Static Tweaker](https://github.com/laffan/static-tweaker)'s box in the corner. It does nothing on natelaffan.io itself.
@@ -48,7 +56,7 @@ python3 tools/apply-tweaks.py edits.txt --dry-run
 python3 tools/apply-tweaks.py edits.txt
 ```
 
-`tools/apply-tweaks.py` finds each page's 11ty source (and the layouts in `src/_includes`, where the header lives) and writes the edits there with Static Tweaker's own `apply.py`. Review `git diff`, then commit to the branch. The script is `src/assets/dev/static-tweaker.js`; the script tag is in `src/_includes/base.njk`, `src/carnet/index.njk`, `src/iterum/index.njk` and the two privacy pages.
+`tools/apply-tweaks.py` finds each page's 11ty source (and the layouts in `src/_includes`, where the header lives) and writes the edits there with Static Tweaker's own `apply.py`. Review `git diff`, then commit to the branch. The script is `src/assets/dev/static-tweaker.js`; the script tag is in `src/_includes/base.njk`, `src/carnet/index.njk`, `src/iterum/index.njk`, `src/floodfill/index.njk` and the two privacy pages.
 
 ## Preview a branch
 

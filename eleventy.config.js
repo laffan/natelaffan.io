@@ -4,7 +4,8 @@ export default function (eleventyConfig) {
     "src/favicon.png", "src/apple-touch-icon.png", "CNAME",
     "src/assets", "src/carnet/notebook/*.{jpg,jpeg,png,webp}",
     "src/carnet/*.{css,js,png,jpg,webp}", "src/carnet/videos", "src/carnet/posters",
-    "src/iterum/*.{css,js,png,webp}"]) {
+    "src/iterum/*.{css,js,png,webp}",
+    "src/floodfill/*.{css,js,png,webp}", "src/floodfill/tools"]) {
     eleventyConfig.addPassthroughCopy(path);
   }
 
