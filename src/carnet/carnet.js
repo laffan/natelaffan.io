@@ -102,26 +102,22 @@
     radios(row.querySelector(".modes"), "cut", show);
   }
 
-  // Ruler and stencils ------------------------------------------------------
+  // Curve, ruler and stencils ----------------------------------------------
   const guide = document.querySelector(".guide-demo");
   if (guide) {
     const row = guide.closest(".demo-row");
     const caption = row.querySelector(".demo-caption");
-    const art = guide.querySelector(".guide-art");
+    const svg = guide.querySelector("svg");
+    let art = guide.querySelector(".guide-art");
     const CAPTIONS = {
+      curve: "A curve you shape yourself, like a French curve you can bend. Drag its points, add one with a tap on the band, take one away with a double tap. A stroke that starts near either edge runs along it.",
       ruler: "Start a stroke on or near its edge and it runs straight along it, however your hand wanders. Slide the markings with a finger; its inches are true to your iPad's screen.",
       circle: "Start on the rim for a clean circle. Start inside the hole and your marks stay inside it, like a real stencil. Drag the rim to size it.",
       square: "The same with a square hole, stretched into an oblong from any side or corner. Strokes follow its edge round the corners.",
-      curve: "A curve you shape yourself: tap its band to add a point, drag points to bend it, double tap one to take it away. Strokes run along either edge.",
-    };
-    // A wobbly version of a path through points, for "where your hand went".
-    const wobble = (pts, amp, seed0) => {
-      let s = seed0;
-      const r = () => ((s = (s * 16807) % 2147483647) / 2147483647 - 0.5);
-      return "M" + pts.map(([x, y], i) => `${(x + r() * amp).toFixed(1)} ${(y + (i ? r() * amp * 2 : 0)).toFixed(1)}`).join("L");
     };
     const draw = (path) => {
       const len = path.getTotalLength();
+      path.style.transition = "none";
       path.style.strokeDasharray = len;
       path.style.strokeDashoffset = len;
       path.getBoundingClientRect();
@@ -134,12 +130,120 @@
       for (let x = x0; x < x1; x += 13) d += `M${x} ${y1}L${x + (y1 - y0) * 0.5} ${y0}`;
       return el("path", { class: "ink-line thin", d }, g);
     };
+
+    // The curve's points, kept between visits to it.
+    let pts = [[86, 262], [222, 128], [338, 204], [470, 270], [566, 122]];
+    let touched = false;
+    const BAND = 20, MAX = 8;
+    // The stage's own listeners, set once; each curve drawn hands them its own.
+    const handlers = { move: () => {}, end: () => {} };
+    svg.addEventListener("pointermove", (e) => handlers.move(e));
+    svg.addEventListener("pointerup", (e) => handlers.end(e));
+    svg.addEventListener("pointercancel", (e) => handlers.end(e));
+    const toSvg = (e) => {
+      const p = svg.createSVGPoint();
+      p.x = e.clientX; p.y = e.clientY;
+      const q = p.matrixTransform(svg.getScreenCTM().inverse());
+      return [Math.min(Math.max(q.x, 24), 616), Math.min(Math.max(q.y, 24), 356)];
+    };
+    // A Catmull-Rom curve through the points, as cubic Béziers.
+    const curveD = () => {
+      let d = `M${pts[0][0]} ${pts[0][1]}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+        const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+        d += `C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+      }
+      return d;
+    };
+    function curve(animate) {
+      const c = curveD();
+      const edge = el("path", { class: "guide-band-edge", d: c }, art);
+      const band = el("path", { class: "guide-band", d: c }, art);
+      const ink = el("path", { class: "ink-line" }, art);
+      const dots = el("g", {}, art);
+      const redraw = () => {
+        const d = curveD();
+        edge.setAttribute("d", d);
+        band.setAttribute("d", d);
+        // The ink runs along the band's upper edge: the centre line moved out
+        // along its normal by half the band.
+        const len = band.getTotalLength(), n = Math.max(40, Math.round(len / 8)), line = [];
+        for (let i = 0; i <= n; i++) {
+          const t = (i / n) * len;
+          const p = band.getPointAtLength(t), q = band.getPointAtLength(Math.min(t + 1, len)), o = band.getPointAtLength(Math.max(t - 1, 0));
+          const dx = q.x - o.x, dy = q.y - o.y, m = Math.hypot(dx, dy) || 1;
+          line.push(`${(p.x + (dy / m) * (BAND + 1.5)).toFixed(1)} ${(p.y - (dx / m) * (BAND + 1.5)).toFixed(1)}`);
+        }
+        ink.setAttribute("d", "M" + line.join("L"));
+        dots.textContent = "";
+        pts.forEach((p, i) => {
+          const dot = el("circle", { class: "guide-point" + (touched ? "" : " pulse"), cx: p[0], cy: p[1], r: 9, "data-i": i }, dots);
+          dot.style.animationDelay = `${i * 0.18}s`;
+        });
+      };
+      redraw();
+      if (animate) draw(ink);
+
+      // Dragging a point; a double tap on one takes it away.
+      let drag = null, last = { i: -1, t: 0 };
+      dots.addEventListener("pointerdown", (e) => {
+        const i = +e.target.dataset.i;
+        if (Number.isNaN(i)) return;
+        e.preventDefault();
+        const now = performance.now();
+        if (last.i === i && now - last.t < 350 && pts.length > 2) {
+          pts.splice(i, 1);
+          last = { i: -1, t: 0 };
+          touched = true;
+          ink.style.strokeDasharray = "none";
+          redraw();
+          return;
+        }
+        last = { i, t: now };
+        drag = { i, id: e.pointerId };
+        svg.setPointerCapture(e.pointerId);
+        touched = true;
+        ink.style.transition = "none";
+        ink.style.strokeDasharray = "none";
+        redraw();
+      });
+      handlers.move = (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        pts[drag.i] = toSvg(e);
+        redraw();
+      };
+      handlers.end = (e) => { if (drag && e.pointerId === drag.id) drag = null; };
+      // A tap on the band adds a point there, between its neighbours.
+      band.addEventListener("click", (e) => {
+        if (pts.length >= MAX) return;
+        const [x, y] = toSvg(e);
+        let best = 0, bd = Infinity;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const [ax, ay] = pts[i], [bx, by] = pts[i + 1];
+          const vx = bx - ax, vy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy)));
+          const dd = Math.hypot(ax + vx * t - x, ay + vy * t - y);
+          if (dd < bd) { bd = dd; best = i; }
+        }
+        pts.splice(best + 1, 0, [x, y]);
+        touched = true;
+        ink.style.strokeDasharray = "none";
+        redraw();
+      });
+      band.addEventListener("dblclick", (e) => e.preventDefault());
+    }
+
     const show = (kind) => {
       guide.dataset.guide = kind;
       caption.textContent = CAPTIONS[kind];
-      art.textContent = "";
+      // A fresh copy of the picture, so old listeners go with the old one.
+      const fresh = art.cloneNode(false);
+      art.replaceWith(fresh);
+      art = fresh;
       const defs = el("defs", {}, art);
       const inks = [];
+      if (kind === "curve") return curve(true);
       if (kind === "ruler") {
         const g = el("g", { transform: "rotate(-7 320 200)" }, art);
         el("rect", { class: "guide-fill", x: 30, y: 190, width: 580, height: 62, rx: 3 }, g);
@@ -152,40 +256,15 @@
           if (i % 16 === 0) el("text", { class: "guide-num", x: x + 3, y: 227 }, g).textContent = i / 16;
         }
         el("path", { class: "guide-tick", d }, g);
-        el("path", { class: "hand-line", d: wobble([[70, 176], [170, 168], [270, 181], [370, 165], [470, 182], [570, 170]], 10, 3) }, g);
         inks.push(el("path", { class: "ink-line", d: "M70 188L570 188" }, g));
-      } else if (kind === "circle" || kind === "square") {
-        const hole = kind === "circle"
-          ? "M320 100a90 90 0 1 0 0.01 0Z"
-          : "M228 102h184v168h-184Z";
+      } else {
+        const hole = kind === "circle" ? "M320 100a90 90 0 1 0 0.01 0Z" : "M228 102h184v168h-184Z";
         el("path", { class: "guide-fill", "fill-rule": "evenodd", d: "M150 56h340a16 16 0 0 1 16 16v228a16 16 0 0 1-16 16h-340a16 16 0 0 1-16-16v-228a16 16 0 0 1 16-16Z" + hole }, art);
         el("path", { class: "guide-edge", d: hole }, art);
         const cp = el("clipPath", { id: "hole-" + kind }, defs);
         el("path", { d: hole }, cp);
-        // Where the hand went: hatching well past the hole.
-        let d = "";
-        for (let x = 190; x < 430; x += 13) d += `M${x} 300L${x + 120} 70`;
-        el("path", { class: "hand-line thin", d }, art);
         inks.push(hatch("hole-" + kind, 190, 430, 70, 300));
         inks.push(el("path", { class: "ink-line", d: kind === "circle" ? "M320 102.5a87.5 87.5 0 1 0 0.01 0" : "M230.5 104.5h179v163h-179Z" }, art));
-      } else {
-        const c = "M70 250C150 110 250 100 330 190S500 290 580 130";
-        el("path", { class: "guide-band-edge", d: c }, art);
-        const band = el("path", { class: "guide-band", d: c }, art);
-        // The ink runs along the band's upper edge: the centre line moved
-        // out along its normal by half the band's width.
-        const len = band.getTotalLength(), edge = [], hand = [];
-        for (let i = 0; i <= 80; i++) {
-          const t = (i / 80) * len;
-          const p = band.getPointAtLength(t), q = band.getPointAtLength(Math.min(t + 1, len)), o = band.getPointAtLength(Math.max(t - 1, 0));
-          const dx = q.x - o.x, dy = q.y - o.y, n = Math.hypot(dx, dy) || 1;
-          const nx = dy / n, ny = -dx / n;
-          edge.push([p.x + nx * 21.5, p.y + ny * 21.5]);
-          if (i % 8 === 0) hand.push([p.x + nx * (30 + Math.sin(i) * 9), p.y + ny * (30 + Math.sin(i) * 9)]);
-        }
-        for (const f of [0, 0.27, 0.5, 0.76, 1]) { const p = band.getPointAtLength(f * len); el("circle", { class: "guide-point", cx: p.x, cy: p.y, r: 7 }, art); }
-        el("path", { class: "hand-line", d: wobble(hand, 4, 11) }, art);
-        inks.push(el("path", { class: "ink-line", d: "M" + edge.map((p) => p.map((n) => n.toFixed(1)).join(" ")).join("L") }, art));
       }
       inks.forEach(draw);
     };

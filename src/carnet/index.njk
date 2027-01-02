@@ -176,22 +176,22 @@ eleventyExcludeFromCollections: true
     <div class="demo-row flip">
       <div class="demo-text">
         <img class="tool" src="/carnet/tools/ruler.png" alt="" width="617" height="96">
-        <h3>Ruler and stencils</h3>
-        <p>A ruler, a circle stencil, a square stencil and a curve, one at a time. Two fingers move and turn them, holding at every 45°, and they're never saved with the drawing: only your strokes are.</p>
+        <h3>Curve, ruler and stencils</h3>
+        <p>A curve you shape yourself, a ruler, a circle stencil and a square stencil, one at a time. Two fingers move and turn them, holding at every 45°, and they're never saved with the drawing: only your strokes are.</p>
         <div class="modes" role="radiogroup" aria-label="Which guide">
-          <button type="button" role="radio" aria-checked="true" data-guide="ruler">Ruler</button>
+          <button type="button" role="radio" aria-checked="true" data-guide="curve">Curve</button>
+          <button type="button" role="radio" aria-checked="false" data-guide="ruler">Ruler</button>
           <button type="button" role="radio" aria-checked="false" data-guide="circle">Circle</button>
           <button type="button" role="radio" aria-checked="false" data-guide="square">Square</button>
-          <button type="button" role="radio" aria-checked="false" data-guide="curve">Curve</button>
         </div>
         <p class="demo-caption" aria-live="polite"></p>
       </div>
-      <figure class="stage guide-demo" data-guide="ruler">
-        <svg viewBox="0 0 640 380" role="img" aria-label="A guide in pale blue, with a wobbly hand-drawn line and the clean stroke the guide makes of it">
+      <figure class="stage guide-demo" data-guide="curve">
+        <svg viewBox="0 0 640 380" role="img" aria-label="A guide in pale blue, and the clean stroke a Pencil line makes along it">
           <rect width="640" height="380" class="stage-paper"/>
           <g class="guide-art"></g>
         </svg>
-        <figcaption><span class="key hand"></span>where your hand went <span class="key ink"></span>what lands on the page</figcaption>
+        <figcaption class="curve-hint">Drag the points to bend the curve. Tap the band to add a point; double tap a point to take it away.</figcaption>
       </figure>
     </div>
   </div>

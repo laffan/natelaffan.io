@@ -325,9 +325,6 @@ code { background: rgba(60, 45, 20, 0.08); }
 .stage::before { left: 12%; }
 .stage::after { left: auto; right: 8%; transform: rotate(5deg); }
 .stage-paper { fill: #fbfaf6; }
-.stage figcaption { margin-top: 12px; color: var(--muted); font-size: 13.5px; }
-.key { display: inline-block; width: 22px; height: 0; margin: 0 6px 4px 14px; vertical-align: middle; border-top: 3px solid #2b2a28; }
-.key.hand { margin-left: 0; border-top: 2px dashed #b6b2a8; }
 
 /* Scissors */
 .copy { transition: transform 0.55s cubic-bezier(.3, .8, .3, 1), opacity 0.35s; }
@@ -345,9 +342,17 @@ code { background: rgba(60, 45, 20, 0.08); }
 .guide-num { fill: #2973d9; font: 500 13px var(--sans); }
 .guide-band { fill: none; stroke: rgba(210, 232, 255, 1); stroke-width: 40; stroke-linecap: round; }
 .guide-band-edge { fill: none; stroke: #2973d9; stroke-width: 43; stroke-linecap: round; }
-.guide-point { fill: #fff; stroke: #2973d9; stroke-width: 2; }
-.hand-line { fill: none; stroke: #b6b2a8; stroke-width: 2; stroke-dasharray: 5 5; stroke-linecap: round; stroke-linejoin: round; }
-.hand-line.thin { stroke-width: 1.5; opacity: 0.8; }
+.guide-point { fill: #fff; stroke: #2973d9; stroke-width: 2.5; cursor: grab; touch-action: none; }
+.guide-point:active { cursor: grabbing; fill: #2973d9; }
+.guide-point.pulse { animation: point-pulse 2.2s ease-out infinite; }
+@keyframes point-pulse {
+  0% { stroke-width: 2.5; stroke-opacity: 1; }
+  30% { stroke-width: 9; stroke-opacity: 0.35; }
+  60%, 100% { stroke-width: 2.5; stroke-opacity: 1; }
+}
+.guide-band { cursor: copy; }
+.curve-hint { margin-top: 14px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.guide-demo:not([data-guide="curve"]) .curve-hint { visibility: hidden; }
 .ink-line { fill: none; stroke: #2b2a28; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .ink-line.thin { stroke-width: 2; }
 
@@ -399,4 +404,5 @@ code { background: rgba(60, 45, 20, 0.08); }
 }
 @media (prefers-reduced-motion: reduce) {
   .copy, .copy > g { transition: none; }
+  .guide-point.pulse { animation: none; }
 }
